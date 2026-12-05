@@ -525,33 +525,30 @@ function buildFishCards(fishNames, records, isUndead, isHalloween) {
         const rarity = info.rarity || 'common';
         const icon = getFishIcon(fullName);
         const lifetime = getLifetimeCount(fullName);
-        let extraClass = isUndead ? 'undead' : (isHalloween ? 'halloween' : '');
+        const extraClass = isUndead ? 'undead' : (isHalloween ? 'halloween' : '');
+        // Наличие улова и наличие глобального рекорда — разные признаки.
+        // Для нежити подсветку определяем по lifetime, даже когда записи в _records нет.
+        const isCaught = !!r || (isUndead && lifetime > 0);
+        const tooltip = isCaught
+            ? `${isUndead ? '🧟' : (isHalloween ? '🎃' : '🎣')} Поймано за всё время: ${lifetime}`
+            : 'Ещё не поймана';
+        const trophy = getTrophyBadge(r);
+        const holder = r && r.holder ? '@' + escapeHtml(r.holder) : 'нет рекорда';
+        const size = r && r.size != null ? r.size + ' см' : '— см';
+        const trophyHtml = trophy
+            ? `<span class="trophy-badge" title="${trophy.label}">${trophy.icon}</span>`
+            : '';
 
-        if (r) {
-            const trophy = getTrophyBadge(r);
-            const tooltip = `${isUndead ? '🧟' : (isHalloween ? '🎃' : '🎣')} Поймано за всё время: ${lifetime}`;
-            return `
-                <div class="record-card ${extraClass} rarity-${rarity}" data-name="${escapeHtml(fullName).toLowerCase()}" data-tooltip="${tooltip}">
-                    <div class="card-aura"></div>
-                    <img src="${icon}" class="record-icon">
-                    <div class="record-info">
-                        <div class="record-fish-name"><span>${escapeHtml(baseName)}</span>${trophy ? `<span class="trophy-badge" title="${trophy.label}">${trophy.icon}</span>` : ''}</div>
-                        <div class="record-holder-text">@${escapeHtml(r.holder)}</div>
-                    </div>
-                    <div class="record-size-wrap"><div class="record-size-val">${r.size} см</div></div>
-                </div>`;
-        } else {
-            return `
-                <div class="record-card empty ${extraClass} rarity-${rarity}" data-name="${escapeHtml(fullName).toLowerCase()}" data-tooltip="Ещё не поймана">
-                    <div class="card-aura"></div>
-                    <img src="${icon}" class="record-icon">
-                    <div class="record-info">
-                        <div class="record-fish-name"><span>${escapeHtml(baseName)}</span></div>
-                        <div class="record-holder-text">нет рекорда</div>
-                    </div>
-                    <div class="record-size-wrap"><div class="record-size-val">— см</div></div>
-                </div>`;
-        }
+        return `
+            <div class="record-card ${isCaught ? '' : 'empty '}${extraClass} rarity-${rarity}" data-name="${escapeHtml(fullName).toLowerCase()}" data-tooltip="${tooltip}">
+                <div class="card-aura"></div>
+                <img src="${icon}" class="record-icon">
+                <div class="record-info">
+                    <div class="record-fish-name"><span>${escapeHtml(baseName)}</span>${trophyHtml}</div>
+                    <div class="record-holder-text">${holder}</div>
+                </div>
+                <div class="record-size-wrap"><div class="record-size-val">${size}</div></div>
+            </div>`;
     }).join('');
 }
 
