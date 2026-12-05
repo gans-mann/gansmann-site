@@ -137,3 +137,8 @@ footer {
     opacity: 0.7;
     font-size: 0.9em;
 }
+
+/* Общие акценты новогоднего раздела */
+:root { --newyear-mint: #79e7c4; --newyear-deep: #123c3c; }
+.newyear-section h2, .newyear-section h3 { color: var(--newyear-mint); }
+.newyear-card { border-color: rgba(121, 231, 196, .45); background: linear-gradient(135deg, rgba(20, 91, 80, .32), rgba(15, 29, 42, .92)); }
