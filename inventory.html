@@ -210,6 +210,9 @@ body {
 
 .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.88); backdrop-filter: blur(14px); display: flex; align-items: center; justify-content: center; z-index: 1000; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; padding: 20px; perspective: 1200px; }
 .modal-overlay.show { opacity: 1; pointer-events: auto; }
+/* Hidden modal descendants must not keep receiving clicks through pointer-events:auto. */
+.modal-overlay:not(.show),
+.modal-overlay:not(.show) * { pointer-events: none !important; }
 .fish-modal { background: radial-gradient(ellipse at 30% 20%, rgba(80, 100, 130, 0.95) 0%, transparent 50%), radial-gradient(ellipse at 70% 80%, rgba(40, 60, 85, 0.98) 0%, transparent 60%), linear-gradient(135deg, rgba(35, 55, 80, 0.98) 0%, rgba(15, 28, 42, 0.99) 100%); border-radius: 28px; padding: 40px 32px 28px; max-width: 540px; width: 100%; border: 2px solid rgba(255, 255, 255, 0.15); box-shadow: 0 40px 100px rgba(0, 0, 0, 0.8), 0 0 80px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.15); position: relative; transform: scale(0.85) translateY(30px) rotateX(8deg); transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1); overflow: hidden; transform-style: preserve-3d; isolation: isolate; }
 .modal-overlay.show .fish-modal { transform: scale(1) translateY(0) rotateX(0deg); }
 .fish-modal.boss-modal { max-width: 600px; border-color: #ff0000; box-shadow: 0 40px 100px rgba(0, 0, 0, 0.9), 0 0 100px rgba(255, 0, 0, 0.5), inset 0 1px 0 rgba(255, 100, 100, 0.2); background: radial-gradient(circle at center, rgba(80, 0, 0, 0.95) 0%, rgba(10, 0, 0, 0.98) 100%); }
@@ -563,24 +566,30 @@ function loadAndRender(silent) {
 
 function updateInventoryCounts(inventory) {
     let totalRegular = 0, totalUndead = 0, totalHalloween = 0, totalNewYear = 0;
-    const regularSet = new Set(), undeadSet = new Set(), halloweenSet = new Set();
-    for (const [fish, count] of Object.entries(inventory)) {
+
+    for (const [fish, rawCount] of Object.entries(inventory || {})) {
+        const count = Number(rawCount) || 0;
         if (count <= 0) continue;
-        const isUndead = normalizeKey(fish).startsWith('нежить ');
-        const baseFish = isUndead ? fish.substring(7).trim() : fish;
-        const baseNorm = normalizeKey(baseFish);
-        if (isUndead) { totalUndead += count; undeadSet.add(baseNorm); }
-        else if (isNewYearFish(fish)) { totalNewYear += count; }
-        else if (HALLOWEEN_FISH.some(hf => normalizeKey(hf) === normalizeKey(fish))) { totalHalloween += count; halloweenSet.add(normalizeKey(fish)); }
-        else if (BOSS_FISH.some(bf => normalizeKey(bf) === normalizeKey(fish))) { /* босс */ }
-        else { totalRegular += count; regularSet.add(baseNorm); }
+        const key = normalizeKey(fish);
+        if (key.startsWith('нежить ')) totalUndead += count;
+        else if (isNewYearFish(fish)) totalNewYear += count;
+        else if (HALLOWEEN_FISH.some(hf => normalizeKey(hf) === key)) totalHalloween += count;
+        else if (BOSS_FISH.some(bf => normalizeKey(bf) === key)) { /* босс не входит в обычные счётчики */ }
+        else totalRegular += count;
     }
-    const caughtHalloweenList = window._halloweenCollection ? (findNormalized(window._halloweenCollection, playerName)?.value || []) : [];
-    const halloweenColSet = new Set(caughtHalloweenList.map(normalizeKey));
+
+    const playerColList = findNormalized(window._playerCollection || {}, playerName)?.value || [];
+    const playerColSet = new Set((Array.isArray(playerColList) ? playerColList : []).map(normalizeKey));
+    const caughtHalloweenList = findNormalized(window._halloweenCollection || {}, playerName)?.value || [];
+    const halloweenColSet = new Set((Array.isArray(caughtHalloweenList) ? caughtHalloweenList : []).map(normalizeKey));
     const newYearColSet = getNewYearCollectionSet(playerName);
+
     let regCaught = 0, undCaught = 0, halCaught = 0, nyCaught = 0;
-    ALL_FISH.forEach(fish => { if (regularSet.has(normalizeKey(fish))) regCaught++; if (undeadSet.has(normalizeKey(fish))) undCaught++; });
-    HALLOWEEN_FISH.forEach(fish => { if (halloweenColSet.has(normalizeKey(fish)) || halloweenSet.has(normalizeKey(fish))) halCaught++; });
+    ALL_FISH.forEach(fish => {
+        if (playerColSet.has(normalizeKey(fish))) regCaught++;
+        if (playerColSet.has(normalizeKey('Нежить ' + fish.toLowerCase()))) undCaught++;
+    });
+    HALLOWEEN_FISH.forEach(fish => { if (halloweenColSet.has(normalizeKey(fish))) halCaught++; });
     NEW_YEAR_CATALOG.forEach(fish => { if (hasNewYearCollectionFish(newYearColSet, fish)) nyCaught++; });
 
     const allInInventory = totalRegular + totalUndead + totalHalloween + totalNewYear;
@@ -592,54 +601,71 @@ function updateInventoryCounts(inventory) {
     document.getElementById('total-undead').textContent = totalUndead;
     document.getElementById('total-halloween').textContent = totalHalloween;
     document.getElementById('total-newyear').textContent = totalNewYear;
+
     const pFills = document.querySelectorAll('.progress-fill');
     if (pFills.length >= 4) {
-        pFills[0].style.width = Math.round(regCaught/30*100) + '%';
-        pFills[1].style.width = Math.round(undCaught/30*100) + '%';
-        pFills[2].style.width = Math.round(halCaught/10*100) + '%';
-        pFills[3].style.width = Math.round(nyCaught/20*100) + '%';
+        pFills[0].style.width = Math.round(regCaught / 30 * 100) + '%';
+        pFills[1].style.width = Math.round(undCaught / 30 * 100) + '%';
+        pFills[2].style.width = Math.round(halCaught / 10 * 100) + '%';
+        pFills[3].style.width = Math.round(nyCaught / 20 * 100) + '%';
     }
     const pHdrs = document.querySelectorAll('.progress-header .count');
     if (pHdrs.length >= 4) {
-        pHdrs[0].textContent = `${regCaught} / 30`; pHdrs[1].textContent = `${undCaught} / 30`;
-        pHdrs[2].textContent = `${halCaught} / 10`; pHdrs[3].textContent = `${nyCaught} / 20`;
+        pHdrs[0].textContent = `${regCaught} / 30`;
+        pHdrs[1].textContent = `${undCaught} / 30`;
+        pHdrs[2].textContent = `${halCaught} / 10`;
+        pHdrs[3].textContent = `${nyCaught} / 20`;
     }
 
+    // Состояние подсветки всегда синхронизируем с коллекциями, как при первом рендере.
     document.querySelectorAll('.fish-item').forEach(item => {
         const fishName = item.getAttribute('data-fish');
         const countEl = item.querySelector('.fish-count');
+
         if (item.hasAttribute('data-newyear-ruffarik')) {
-            const newCount = getRuffeInventoryCount(inventory);
-            if (countEl) countEl.textContent = `×${newCount}`;
-            item.classList.toggle('not-caught', !hasNewYearCollectionFish(newYearColSet, 'Ершарик'));
-            item.classList.toggle('newyear-ruffarik', hasNewYearCollectionFish(newYearColSet, 'Ершарик'));
+            const count = getRuffeInventoryCount(inventory || {});
+            const collected = hasNewYearCollectionFish(newYearColSet, 'Ершарик');
+            if (countEl) countEl.textContent = `×${count}`;
+            item.classList.toggle('not-caught', !collected);
+            item.classList.toggle('newyear-ruffarik', collected);
             return;
         }
-        if (!fishName || !countEl) return;
-        const entry = findNormalized(inventory, fishName);
-        const newCount = entry ? entry.value : 0;
-        const oldText = countEl.textContent.replace('×', '');
-        countEl.textContent = `×${newCount}`;
+        if (!fishName) return;
+
+        const entry = findNormalized(inventory || {}, fishName);
+        const newCount = entry ? Number(entry.value) || 0 : 0;
+        if (countEl) countEl.textContent = `×${newCount}`;
+
+        const key = normalizeKey(fishName);
         const isNewYear = isNewYearFish(fishName);
+        const isUndead = key.startsWith('нежить ');
+        const isHalloween = HALLOWEEN_FISH.some(hf => normalizeKey(hf) === key);
+        const isBoss = BOSS_FISH.some(bf => normalizeKey(bf) === key);
+
+        item.classList.remove('not-caught', 'undead', 'halloween', 'boss', 'newyear',
+            'rarity-common', 'rarity-rare', 'rarity-epic', 'rarity-legendary');
+
         if (isNewYear) {
             const collected = hasNewYearCollectionFish(newYearColSet, fishName);
             item.classList.add('newyear');
             item.classList.toggle('not-caught', !collected);
-            item.classList.remove('rarity-common', 'rarity-rare', 'rarity-epic', 'rarity-legendary');
             if (collected) item.classList.add('rarity-' + getFishInfo(fishName).rarity);
-        } else if (oldText === '0' && newCount > 0) {
-            const info = getFishInfo(fishName);
-            const isUndead = normalizeKey(fishName).startsWith('нежить ');
-            const isHalloween = HALLOWEEN_FISH.some(hf => normalizeKey(hf) === normalizeKey(fishName));
-            const isBoss = BOSS_FISH.some(bf => normalizeKey(bf) === normalizeKey(fishName));
-            let newClass = 'fish-item ';
-            if (isUndead) newClass += 'undead rarity-' + info.rarity;
-            else if (isHalloween) newClass += 'halloween rarity-' + info.rarity;
-            else if (isBoss) newClass += 'boss';
-            else newClass += 'rarity-' + info.rarity;
-            item.className = newClass;
-            const img = item.querySelector('.fish-icon');
-            if (img) img.style.opacity = '1';
+            return;
+        }
+
+        const collected = isHalloween
+            ? halloweenColSet.has(key)
+            : playerColSet.has(key);
+        if (!collected) {
+            item.classList.add('not-caught');
+        } else if (isUndead) {
+            item.classList.add('undead', 'rarity-' + getFishInfo(fishName).rarity);
+        } else if (isHalloween) {
+            item.classList.add('halloween', 'rarity-' + getFishInfo(fishName).rarity);
+        } else if (isBoss) {
+            item.classList.add('boss');
+        } else {
+            item.classList.add('rarity-' + getFishInfo(fishName).rarity);
         }
     });
 }
