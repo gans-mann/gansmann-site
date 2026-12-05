@@ -262,6 +262,11 @@ body {
 .ny-variant-row { width: 100%; display: flex; align-items: center; gap: 12px; padding: 11px 13px; border-radius: 13px; background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.1); color: inherit; text-align: left; cursor: pointer; font-family: inherit; }
 .ny-variant-row:hover, .ny-variant-row.selected { border-color: rgba(121, 231, 196, .7); background: rgba(65, 180, 145, .16); }
 .ny-selected-variant { margin-top: 12px; padding: 12px 14px; border: 1px solid rgba(121, 231, 196, .25); border-radius: 12px; background: rgba(121, 231, 196, .07); display: grid; gap: 5px; }
+.ny-selected-preview { display: flex; align-items: center; gap: 12px; }
+.ny-selected-preview img { width: 58px; height: 58px; object-fit: contain; image-rendering: pixelated; flex: 0 0 auto; }
+.ny-selected-preview-info { min-width: 0; display: grid; gap: 5px; }
+.ny-selected-preview-info strong { color: #d7fff1; font-size: .88rem; }
+.ny-selected-preview-info span { color: rgba(255,255,255,.68); font-size: .73rem; line-height: 1.5; }
 .ny-selected-variant strong { color: #d7fff1; font-size: .85rem; }
 .ny-selected-variant span { color: rgba(255,255,255,.64); font-size: .72rem; line-height: 1.5; }
 .ny-variant-row img { width: 46px; height: 46px; object-fit: contain; image-rendering: pixelated; }
@@ -368,6 +373,7 @@ const NEW_YEAR_GROUPS = {
     legendary: ["Ершарик (фиолетовый)", "Краб с палочками", "Рыба пила"]
 };
 const RUFFE_VARIANTS = ["Ершарик (оранжевый)", "Ершарик (бирюзовый)", "Ершарик (синий)", "Ершарик (розовый)", "Ершарик (фиолетовый)"];
+let selectedRuffeVariant = RUFFE_VARIANTS[0];
 const NEW_YEAR_FISH = [...NEW_YEAR_GROUPS.common, ...NEW_YEAR_GROUPS.rare, ...NEW_YEAR_GROUPS.epic, ...NEW_YEAR_GROUPS.legendary];
 const NEW_YEAR_CATALOG = [...NEW_YEAR_FISH.filter(name => !RUFFE_VARIANTS.includes(name)), "Ершарик"];
 const NEW_YEAR_RARITY = Object.fromEntries(Object.entries(NEW_YEAR_GROUPS).flatMap(([rarity, names]) => names.map(name => [name, rarity])));
@@ -563,75 +569,145 @@ function getTrophyBadge(record) {
 
 function buildNewYearCards(records) {
     return NEW_YEAR_CATALOG.map(name => {
-        const isRuffe = name === 'Ершарик';
-        if (isRuffe) {
-            const lifetime = RUFFE_VARIANTS.reduce((sum, variant) => sum + getLifetimeCount(variant), 0);
-            return `<div class="record-card newyear ruffe-group-card" data-name="ершарик" data-newyear-variants="true" role="button" tabindex="0" title="Нажмите, чтобы посмотреть статистику пяти вариантов">
-                <div class="card-aura"></div><img src="${getFishIcon(RUFFE_VARIANTS[0])}" class="record-icon" alt="Ершарик">
-                <div class="record-info"><div class="record-fish-name"><span>Ершарик</span></div><div class="record-holder-text">5 цветовых вариантов</div></div>
-                <div class="record-size-wrap"><div class="record-size-val">${lifetime} уловов</div></div>
-            </div>`;
+        if (name === 'Ершарик') {
+            const totalLifetime = RUFFE_VARIANTS.reduce((sum, variant) => sum + getLifetimeCount(variant), 0);
+            const selectedName = RUFFE_VARIANTS.includes(selectedRuffeVariant) ? selectedRuffeVariant : RUFFE_VARIANTS[0];
+            const selectedRecord = records[selectedName] || null;
+            const selectedTrophy = getTrophyBadge(selectedRecord);
+            const colorLabel = selectedName.match(/\(([^)]+)\)/)?.[1] || 'оранжевый';
+            const selectedTrophyHtml = selectedTrophy
+                ? '<span class="trophy-badge" title="' + selectedTrophy.label + '">' + selectedTrophy.icon + '</span>'
+                : '';
+            const tooltip = '🎄 Поймано за всё время (все цвета): ' + totalLifetime;
+
+            return '<div class="record-card newyear ruffe-group-card" data-name="ершарик" data-newyear-variants="true" data-selected-variant="' + escapeHtml(selectedName) + '" data-tooltip="' + tooltip + '" role="button" tabindex="0" aria-label="Ершарик. Выбран цвет: ' + escapeHtml(colorLabel) + '. Нажмите, чтобы выбрать другой цвет" title="Нажмите, чтобы выбрать один из пяти цветов">' +
+                '<div class="card-aura"></div><img src="' + getFishIcon(selectedName) + '" class="record-icon" alt="Ершарик — ' + escapeHtml(colorLabel) + '">' +
+                '<div class="record-info"><div class="record-fish-name"><span>Ершарик</span>' + selectedTrophyHtml + '</div>' +
+                '<div class="record-holder-text" data-ruffarik-current>Цвет: ' + escapeHtml(colorLabel) + (selectedRecord && selectedRecord.holder ? ' · @' + escapeHtml(selectedRecord.holder) : ' · нет рекорда') + '</div></div>' +
+                '<div class="record-size-wrap"><div class="record-size-val" data-ruffarik-size>' + (selectedRecord && selectedRecord.size != null ? selectedRecord.size + ' см' : '— см') + '</div></div>' +
+                '</div>';
         }
-        const r = records[name] || null;
+
+        const record = records[name] || null;
+        const hasRecordSize = !!record && record.size != null;
         const rarity = NEW_YEAR_RARITY[name] || 'common';
-        const trophy = getTrophyBadge(r);
+        const trophy = getTrophyBadge(record);
         const lifetime = getLifetimeCount(name);
-        const tooltip = `🎄 Поймано за всё время: ${lifetime}`;
-        if (r) return `<div class="record-card newyear rarity-${rarity}" data-name="${escapeHtml(name).toLowerCase()}" data-tooltip="${tooltip}">
-            <div class="card-aura"></div><img src="${getFishIcon(name)}" class="record-icon" alt="${escapeHtml(name)}">
-            <div class="record-info"><div class="record-fish-name"><span>${escapeHtml(name)}</span>${trophy ? `<span class="trophy-badge" title="${trophy.label}">${trophy.icon}</span>` : ''}</div>
-            <div class="record-holder-text">@${escapeHtml(r.holder || '—')}</div></div><div class="record-size-wrap"><div class="record-size-val">${r.size != null ? `${r.size} см` : '—'}</div></div>
-        </div>`;
-        return `<div class="record-card newyear empty rarity-${rarity}" data-name="${escapeHtml(name).toLowerCase()}" data-tooltip="Рекорд ещё не передан">
-            <div class="card-aura"></div><img src="${getFishIcon(name)}" class="record-icon" alt="${escapeHtml(name)}">
-            <div class="record-info"><div class="record-fish-name"><span>${escapeHtml(name)}</span></div><div class="record-holder-text">нет рекорда</div></div>
-            <div class="record-size-wrap"><div class="record-size-val">— см</div></div>
-        </div>`;
+        const tooltip = '🎄 Поймано за всё время: ' + lifetime;
+        const holder = record && record.holder ? '@' + escapeHtml(record.holder) : 'нет рекорда';
+        const size = hasRecordSize ? record.size + ' см' : '— см';
+        const cardState = hasRecordSize ? '' : ' empty';
+        const trophyHtml = trophy
+            ? '<span class="trophy-badge" title="' + trophy.label + '">' + trophy.icon + '</span>'
+            : '';
+
+        return '<div class="record-card newyear' + cardState + ' rarity-' + rarity + '" data-name="' + escapeHtml(name).toLowerCase() + '" data-tooltip="' + tooltip + '">' +
+            '<div class="card-aura"></div><img src="' + getFishIcon(name) + '" class="record-icon" alt="' + escapeHtml(name) + '">' +
+            '<div class="record-info"><div class="record-fish-name"><span>' + escapeHtml(name) + '</span>' + trophyHtml + '</div>' +
+            '<div class="record-holder-text">' + holder + '</div></div>' +
+            '<div class="record-size-wrap"><div class="record-size-val">' + size + '</div></div>' +
+            '</div>';
     }).join('');
 }
 
+function updateHomepageRuffeCard(name, records) {
+    if (!RUFFE_VARIANTS.includes(name)) return;
+    selectedRuffeVariant = name;
+
+    const card = document.querySelector('#recordsNewYear [data-newyear-variants]');
+    if (!card) return;
+
+    const record = records[name] || null;
+    const trophy = getTrophyBadge(record);
+    const colorLabel = name.match(/\(([^)]+)\)/)?.[1] || 'оранжевый';
+    const icon = card.querySelector('.record-icon');
+    const currentLabel = card.querySelector('[data-ruffarik-current]');
+    const sizeLabel = card.querySelector('[data-ruffarik-size]');
+    const nameLabel = card.querySelector('.record-fish-name');
+
+    if (icon) {
+        icon.src = getFishIcon(name);
+        icon.alt = 'Ершарик — ' + colorLabel;
+    }
+    if (currentLabel) {
+        currentLabel.textContent = 'Цвет: ' + colorLabel + (record && record.holder ? ' · @' + record.holder : ' · нет рекорда');
+    }
+    if (sizeLabel) {
+        sizeLabel.textContent = record && record.size != null ? record.size + ' см' : '— см';
+    }
+    if (nameLabel) {
+        const trophyHtml = trophy
+            ? '<span class="trophy-badge" title="' + trophy.label + '">' + trophy.icon + '</span>'
+            : '';
+        nameLabel.innerHTML = '<span>Ершарик</span>' + trophyHtml;
+    }
+
+    card.dataset.selectedVariant = name;
+    const allColorsCount = RUFFE_VARIANTS.reduce((sum, variant) => sum + getLifetimeCount(variant), 0);
+    card.dataset.tooltip = '🎄 Поймано за всё время (все цвета): ' + allColorsCount + ' · ' + colorLabel + ': ' + getLifetimeCount(name);
+    card.setAttribute('aria-label', 'Ершарик. Выбран цвет: ' + colorLabel + '. Нажмите, чтобы выбрать другой цвет');
+}
 function showNewYearVariantsModal() {
     const root = document.getElementById('newYearVariantsModal');
     const records = window._records || {};
     const rows = RUFFE_VARIANTS.map(name => {
-        const r = records[name] || null;
+        const record = records[name] || null;
         const rarity = NEW_YEAR_RARITY[name];
-        const trophy = getTrophyBadge(r);
-        const recordText = r && r.size != null ? `${r.size} см · @${escapeHtml(r.holder || '—')}` : 'Глобальный рекорд ещё не установлен';
-        return `<button type="button" class="ny-variant-row rarity-${rarity}" data-home-variant="${escapeHtml(name)}" aria-pressed="false"><img src="${getFishIcon(name)}" alt="${escapeHtml(name)}">
-            <span class="ny-variant-info"><strong>${escapeHtml(name)}</strong><span>${getLifetimeCount(name)} уловов · ${recordText}</span></span>
-            <span class="ny-variant-trophy">${trophy ? `<span title="${trophy.label}">${trophy.icon}</span>` : '<span>—</span>'}</span>
-        </button>`;
+        const trophy = getTrophyBadge(record);
+        const lifetime = getLifetimeCount(name);
+        const recordText = record && record.size != null
+            ? 'Рекорд: ' + record.size + ' см · @' + escapeHtml(record.holder || '—')
+            : 'Рекорд размера не установлен';
+        const trophyHtml = trophy
+            ? '<span title="' + trophy.label + '">' + trophy.icon + '</span>'
+            : '<span>—</span>';
+
+        return '<button type="button" class="ny-variant-row rarity-' + rarity + '" data-home-variant="' + escapeHtml(name) + '" title="Поймано за всё время: ' + lifetime + '" aria-pressed="false">' +
+            '<img src="' + getFishIcon(name) + '" alt="' + escapeHtml(name) + '">' +
+            '<span class="ny-variant-info"><strong>' + escapeHtml(name) + '</strong><span>' + recordText + '</span></span>' +
+            '<span class="ny-variant-trophy">' + trophyHtml + '</span></button>';
     }).join('');
-    root.innerHTML = `<div class="ny-variants-dialog" role="dialog" aria-modal="true" aria-labelledby="nyVariantsTitle">
-        <button class="ny-variants-close" type="button" aria-label="Закрыть">✕</button>
-        <div class="ny-modal-kicker">🎄 Новогодняя коллекция</div><h2 id="nyVariantsTitle">Ершарик — пять вариантов</h2>
-        <p>Каждый цвет учитывается отдельно в статистике уловов и рекордах.</p>
-        <div class="ny-variant-list">${rows}</div>
-        <div class="ny-selected-variant" aria-live="polite">Выберите цвет Ершарика, чтобы посмотреть его рекорд отдельно</div>
-    </div>`;
+
+    root.innerHTML = '<div class="ny-variants-dialog" role="dialog" aria-modal="true" aria-labelledby="nyVariantsTitle">' +
+        '<button class="ny-variants-close" type="button" aria-label="Закрыть">✕</button>' +
+        '<div class="ny-modal-kicker">🎄 Новогодняя коллекция</div><h2 id="nyVariantsTitle">Ершарик — пять вариантов</h2>' +
+        '<p>Нажмите на цвет, чтобы выбрать его для карточки и посмотреть отдельную статистику.</p>' +
+        '<div class="ny-variant-list">' + rows + '</div>' +
+        '<div class="ny-selected-variant" aria-live="polite"></div></div>';
+
     const selectVariant = name => {
         root.querySelectorAll('[data-home-variant]').forEach(button => {
             const selected = button.getAttribute('data-home-variant') === name;
             button.classList.toggle('selected', selected);
             button.setAttribute('aria-pressed', selected ? 'true' : 'false');
         });
+
+        updateHomepageRuffeCard(name, records);
+
         const record = records[name] || null;
-        const tier = getTrophyBadge(record);
-        const details = record && record.size != null
-            ? `Глобальный рекорд: ${record.size} см · рекордсмен @${escapeHtml(record.holder || '—')}`
-            : 'Глобальный рекорд пока не передан';
-        root.querySelector('.ny-selected-variant').innerHTML = `<strong>${escapeHtml(name)}</strong><span>${getLifetimeCount(name)} уловов за всё время · ${details}${tier ? ` · ${tier.icon} ${tier.label}` : ''}</span>`;
+        const trophy = getTrophyBadge(record);
+        const colorLabel = name.match(/\(([^)]+)\)/)?.[1] || 'оранжевый';
+        const recordText = record && record.size != null
+            ? 'Глобальный рекорд: ' + record.size + ' см · рекордсмен @' + escapeHtml(record.holder || '—')
+            : 'Глобальный рекорд пока не установлен';
+        const trophyText = trophy ? ' · ' + trophy.icon + ' ' + trophy.label : '';
+
+        root.querySelector('.ny-selected-variant').innerHTML =
+            '<div class="ny-selected-preview"><img src="' + getFishIcon(name) + '" alt="' + escapeHtml(name) + '">' +
+            '<div class="ny-selected-preview-info"><strong>' + escapeHtml(name) + '</strong>' +
+            '<span>Поймано за всё время: ' + getLifetimeCount(name) + ' · ' + recordText + trophyText + '</span></div></div>';
     };
+
     root.querySelector('.ny-variant-list').addEventListener('click', e => {
         const button = e.target.closest('[data-home-variant]');
         if (button) selectVariant(button.getAttribute('data-home-variant'));
     });
-    selectVariant(RUFFE_VARIANTS[0]);
+
+    const initialVariant = RUFFE_VARIANTS.includes(selectedRuffeVariant) ? selectedRuffeVariant : RUFFE_VARIANTS[0];
+    selectVariant(initialVariant);
     root.classList.add('show');
     root.setAttribute('aria-hidden', 'false');
 }
-
 const newYearVariantsModal = document.getElementById('newYearVariantsModal');
 newYearVariantsModal.addEventListener('click', e => {
     if (e.target === newYearVariantsModal || e.target.closest('.ny-variants-close')) {
