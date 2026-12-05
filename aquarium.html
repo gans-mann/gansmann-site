@@ -31,10 +31,49 @@ h1 { font-size: 1.6rem; font-weight: 900; background: linear-gradient(135deg, #0
 .aquarium { position: relative; width: 100%; max-width: 1200px; height: 640px; border-radius: 22px; overflow: hidden; border: 3px solid rgba(0, 212, 255, 0.35); box-shadow: 0 0 80px rgba(0, 212, 255, 0.3), 0 0 160px rgba(0, 150, 200, 0.15), inset 0 0 100px rgba(0, 80, 130, 0.4); background: radial-gradient(ellipse at 50% -10%, rgba(120, 220, 255, 0.35) 0%, transparent 55%), radial-gradient(ellipse at 20% 100%, rgba(0, 140, 90, 0.3) 0%, transparent 50%), radial-gradient(ellipse at 80% 100%, rgba(0, 100, 160, 0.3) 0%, transparent 50%), linear-gradient(180deg, #1e5680 0%, #124060 30%, #0a2e4a 60%, #061e33 100%); cursor: default; transition: border-radius 0.3s, max-width 0.3s, height 0.3s; }
 .aquarium.halloween-mode { border-color: rgba(255, 140, 0, 0.4); box-shadow: 0 0 80px rgba(255, 140, 0, 0.3), 0 0 160px rgba(200, 80, 0, 0.15), inset 0 0 100px rgba(80, 40, 0, 0.4); background: radial-gradient(ellipse at 50% -10%, rgba(255, 180, 50, 0.3) 0%, transparent 55%), radial-gradient(ellipse at 20% 100%, rgba(180, 80, 0, 0.3) 0%, transparent 50%), radial-gradient(ellipse at 80% 100%, rgba(100, 40, 0, 0.3) 0%, transparent 50%), linear-gradient(180deg, #6a3a00 0%, #3a2000 30%, #1a0e00 60%, #0a0500 100%); }
 .aquarium.undead-mode { border-color: rgba(150, 200, 100, 0.4); box-shadow: 0 0 80px rgba(150, 200, 100, 0.3), 0 0 160px rgba(80, 120, 60, 0.15), inset 0 0 100px rgba(40, 60, 30, 0.4); background: radial-gradient(ellipse at 50% -10%, rgba(150, 200, 100, 0.3) 0%, transparent 55%), radial-gradient(ellipse at 20% 100%, rgba(80, 120, 60, 0.3) 0%, transparent 50%), radial-gradient(ellipse at 80% 100%, rgba(40, 60, 30, 0.3) 0%, transparent 50%), linear-gradient(180deg, #2a4a20 0%, #1a2a10 30%, #0a1a00 60%, #051000 100%); }
-.aquarium.newyear-mode { border-color: rgba(100, 235, 195, .58); box-shadow: 0 0 75px rgba(70, 220, 180, .25), 0 0 140px rgba(60, 150, 185, .16), inset 0 0 100px rgba(30, 100, 100, .38); background: radial-gradient(ellipse at 50% -10%, rgba(190, 255, 235, .3) 0%, transparent 54%), radial-gradient(ellipse at 18% 100%, rgba(20, 150, 115, .28) 0%, transparent 50%), radial-gradient(ellipse at 85% 100%, rgba(50, 105, 185, .28) 0%, transparent 52%), linear-gradient(180deg, #1d6470 0%, #104b56 30%, #0b3042 65%, #061d31 100%); }
+.aquarium.newyear-mode { border-color: rgba(145, 245, 220, .78); box-shadow: 0 0 85px rgba(70, 220, 180, .34), 0 0 160px rgba(70, 145, 220, .22), inset 0 0 110px rgba(30, 100, 100, .42); background: radial-gradient(ellipse at 50% -8%, rgba(225, 255, 245, .38) 0%, transparent 52%), radial-gradient(ellipse at 12% 72%, rgba(15, 155, 115, .3) 0%, transparent 48%), radial-gradient(ellipse at 88% 65%, rgba(75, 115, 210, .32) 0%, transparent 50%), radial-gradient(ellipse at 50% 110%, rgba(255, 210, 125, .13) 0%, transparent 55%), linear-gradient(180deg, #287987 0%, #155563 30%, #0b344a 65%, #071d34 100%); }
 .aquarium.newyear-mode .caustics { background: radial-gradient(ellipse 200px 60px at 25% 88%, rgba(145, 255, 225, .35) 0%, transparent 70%), radial-gradient(ellipse 260px 50px at 60% 92%, rgba(100, 220, 255, .28) 0%, transparent 70%); }
 .aquarium.newyear-mode .light-ray { background: linear-gradient(180deg, rgba(190, 255, 235, .2) 0%, rgba(100, 220, 200, .08) 40%, transparent 90%); }
 .aquarium.newyear-mode .sand { background: linear-gradient(180deg, rgba(165, 190, 155, .68) 0%, rgba(105, 135, 115, .86) 45%, rgba(45, 70, 65, .98) 100%); }
+.aquarium.newyear-mode .sand { background: radial-gradient(ellipse at 18% 0%, rgba(245,255,245,.75) 0%, transparent 30%), radial-gradient(ellipse at 78% 0%, rgba(215,245,255,.62) 0%, transparent 35%), linear-gradient(180deg, rgba(205, 235, 220, .8) 0%, rgba(130, 170, 155, .9) 38%, rgba(45, 80, 85, .99) 100%); }
+.newyear-decor { display: none; position: absolute; inset: 0; z-index: 8; overflow: hidden; pointer-events: none; }
+.aquarium.newyear-mode .newyear-decor { display: block; }
+.ny-garland { position: absolute; left: -3%; top: -28px; width: 106%; height: 94px; border-bottom: 3px solid rgba(238, 222, 164, .85); border-radius: 0 0 50% 50%; filter: drop-shadow(0 3px 4px rgba(0,0,0,.38)); }
+.ny-garland::before { content: ''; position: absolute; left: 0; right: 0; bottom: -7px; height: 16px; background: radial-gradient(circle, #fff5bf 0 3px, rgba(255,235,135,.38) 4px, transparent 9px) 0 0 / 76px 16px repeat-x; filter: drop-shadow(0 0 7px rgba(255,224,120,.95)); animation: nyLightsTwinkle 2.8s ease-in-out infinite alternate; }
+.ny-garland::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 10px; background: radial-gradient(circle, #ff687d 0 4px, transparent 5px) 35px 0 / 152px 10px repeat-x, radial-gradient(circle, #78f3d0 0 4px, transparent 5px) 111px 0 / 152px 10px repeat-x; }
+@keyframes nyLightsTwinkle { from { opacity: .58; } to { opacity: 1; } }
+.ny-ornament { position: absolute; top: 38px; width: 26px; height: 30px; border-radius: 48% 48% 50% 50%; background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.9), transparent 22%), linear-gradient(135deg, #ff7584, #a5163c 75%); border: 1px solid rgba(255,230,200,.65); box-shadow: 0 0 18px rgba(255,95,120,.42); animation: nyOrnamentSwing 4s ease-in-out infinite; }
+.ny-ornament::before { content: ''; position: absolute; width: 6px; height: 5px; background: #e7d39a; border-radius: 2px 2px 0 0; top: -5px; left: 9px; }
+.ny-ornament.o2 { background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.9), transparent 22%), linear-gradient(135deg, #7beed2, #168b85 75%); box-shadow: 0 0 18px rgba(90,240,210,.4); }
+.ny-ornament.o3 { background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.9), transparent 22%), linear-gradient(135deg, #ffe9a1, #b37a20 75%); box-shadow: 0 0 18px rgba(255,215,120,.4); }
+.ny-ornament.o4 { background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.9), transparent 22%), linear-gradient(135deg, #9fbaff, #3858b7 75%); box-shadow: 0 0 18px rgba(130,160,255,.4); }
+.ny-ornament.n1 { left: 17%; animation-delay: -.8s; } .ny-ornament.n2 { left: 39%; top: 54px; animation-delay: -2s; } .ny-ornament.n3 { right: 32%; animation-delay: -1.4s; } .ny-ornament.n4 { right: 12%; top: 50px; animation-delay: -.3s; }
+@keyframes nyOrnamentSwing { 0%,100% { transform: rotate(-5deg) translateY(0); } 50% { transform: rotate(6deg) translateY(4px); } }
+.ny-pine { position: absolute; bottom: 56px; width: 112px; height: 190px; opacity: .92; filter: drop-shadow(0 6px 9px rgba(0,0,0,.48)); }
+.ny-pine::before, .ny-pine::after { content: ''; position: absolute; left: 0; width: 0; height: 0; border-left: 56px solid transparent; border-right: 56px solid transparent; }
+.ny-pine::before { top: 0; border-bottom: 112px solid #176a56; filter: drop-shadow(0 0 7px rgba(80,230,175,.22)); }
+.ny-pine::after { top: 68px; border-left-width: 72px; border-right-width: 72px; left: -16px; border-bottom: 112px solid #0d4d48; }
+.ny-pine-left { left: -12px; transform: scale(.9); }
+.ny-pine-right { right: -14px; transform: scale(.76) scaleX(-1); }
+.ny-pine-lights { position: absolute; inset: 22px 18px 10px; background: radial-gradient(circle, #ffe7a0 0 3px, transparent 4px) 0 0 / 28px 30px repeat, radial-gradient(circle, #ff6e84 0 3px, transparent 4px) 13px 15px / 32px 35px repeat; filter: drop-shadow(0 0 6px rgba(255,225,150,.9)); z-index: 2; }
+.ny-pine-star { position: absolute; left: 47px; top: -17px; color: #ffe8a4; font-size: 25px; text-shadow: 0 0 14px #ffe7a0; z-index: 3; }
+.ny-gift { position: absolute; bottom: 42px; width: 54px; height: 42px; border: 2px solid rgba(255,255,255,.35); border-radius: 5px; background: linear-gradient(135deg, #d74b62, #8b1939); box-shadow: 0 5px 14px rgba(0,0,0,.4); }
+.ny-gift::before { content: ''; position: absolute; left: 21px; top: -2px; width: 8px; height: 42px; background: #f5d77e; box-shadow: 0 0 7px rgba(255,225,130,.4); }
+.ny-gift::after { content: '⌁'; position: absolute; top: -20px; left: 12px; width: 26px; color: #f5d77e; font-size: 30px; font-weight: 900; text-shadow: 0 0 5px #f5d77e; }
+.ny-gift-left { left: 105px; } .ny-gift-right { right: 105px; transform: scale(.78); background: linear-gradient(135deg, #3fae91, #126b71); }
+.ny-snowflake { position: absolute; top: -30px; color: rgba(225,255,255,.86); font-size: 17px; text-shadow: 0 0 9px rgba(190,255,255,.9); animation: nySnowDrift linear infinite; }
+.ny-snowflake:nth-of-type(1) { left: 12%; animation-duration: 15s; animation-delay: -3s; }
+.ny-snowflake:nth-of-type(2) { left: 28%; font-size: 12px; animation-duration: 19s; animation-delay: -11s; }
+.ny-snowflake:nth-of-type(3) { left: 48%; animation-duration: 17s; animation-delay: -5s; }
+.ny-snowflake:nth-of-type(4) { left: 67%; font-size: 13px; animation-duration: 21s; animation-delay: -14s; }
+.ny-snowflake:nth-of-type(5) { left: 84%; animation-duration: 16s; animation-delay: -8s; }
+.ny-snowflake:nth-of-type(6) { left: 93%; font-size: 11px; animation-duration: 18s; animation-delay: -10s; }
+@keyframes nySnowDrift { 0% { transform: translate3d(0,-25px,0) rotate(0); opacity: 0; } 12% { opacity: .9; } 100% { transform: translate3d(38px,690px,0) rotate(300deg); opacity: 0; } }
+.ny-sparkle { position: absolute; color: #d7fff1; font-size: 14px; opacity: .8; text-shadow: 0 0 12px #9affdf; animation: nySparkle 2.4s ease-in-out infinite alternate; }
+.ny-sparkle.s1 { left: 24%; top: 28%; } .ny-sparkle.s2 { right: 25%; top: 36%; animation-delay: -1.2s; } .ny-sparkle.s3 { left: 56%; bottom: 22%; animation-delay: -.7s; }
+@keyframes nySparkle { from { transform: scale(.65) rotate(0deg); opacity: .35; } to { transform: scale(1.2) rotate(35deg); opacity: 1; } }
+@media (max-width: 700px) { .ny-pine { transform: scale(.62); transform-origin: bottom left; } .ny-pine-right { transform: scale(.56) scaleX(-1); transform-origin: bottom right; } .ny-gift-left { left: 55px; } .ny-gift-right { right: 55px; } .ny-ornament.n2 { left: 45%; } }
+
 
 .aquarium .caustics { position: absolute; inset: 0; pointer-events: none; z-index: 2; opacity: 0.55; mix-blend-mode: screen; background: radial-gradient(ellipse 200px 60px at 25% 88%, rgba(120, 230, 255, 0.4) 0%, transparent 70%), radial-gradient(ellipse 260px 50px at 60% 92%, rgba(100, 220, 255, 0.3) 0%, transparent 70%), radial-gradient(ellipse 180px 40px at 85% 85%, rgba(140, 240, 255, 0.35) 0%, transparent 70%); animation: causticsShift 12s ease-in-out infinite; }
 .aquarium.halloween-mode .caustics { background: radial-gradient(ellipse 200px 60px at 25% 88%, rgba(255,200,100,0.4) 0%, transparent 70%), radial-gradient(ellipse 260px 50px at 60% 92%, rgba(255,140,0,0.3) 0%, transparent 70%); }
@@ -106,10 +145,19 @@ h1 { font-size: 1.6rem; font-weight: 900; background: linear-gradient(135deg, #0
 <body>
 
 <h1 id="pageTitle">Аквариум</h1>
-<p class="subtitle"><a href="index.html">← на главную</a></p>
+<p class="subtitle"><a href="index.html" class="home-nav">← на главную</a></p>
 
 <div class="aquarium" id="aquarium">
     <div class="caustics"></div>
+    <div class="newyear-decor" aria-hidden="true">
+        <div class="ny-garland"></div>
+        <div class="ny-ornament n1"></div><div class="ny-ornament o2 n2"></div><div class="ny-ornament o3 n3"></div><div class="ny-ornament o4 n4"></div>
+        <div class="ny-pine ny-pine-left"><span class="ny-pine-star">★</span><span class="ny-pine-lights"></span></div>
+        <div class="ny-pine ny-pine-right"><span class="ny-pine-star">★</span><span class="ny-pine-lights"></span></div>
+        <div class="ny-gift ny-gift-left"></div><div class="ny-gift ny-gift-right"></div>
+        <span class="ny-snowflake">❄</span><span class="ny-snowflake">✧</span><span class="ny-snowflake">❄</span><span class="ny-snowflake">✦</span><span class="ny-snowflake">❄</span><span class="ny-snowflake">✧</span>
+        <span class="ny-sparkle s1">✦</span><span class="ny-sparkle s2">✧</span><span class="ny-sparkle s3">✦</span>
+    </div>
     <div class="light-rays">
         <div class="light-ray"></div>
         <div class="light-ray"></div>
@@ -213,6 +261,23 @@ const BOSS_CHASE_TIMEOUT = 5000;
 // ============================================================
 // URL ПАРАМЕТРЫ
 // ============================================================
+function resolveSiteHomeUrl() {
+    const pathParts = window.location.pathname.split('/').filter(Boolean);
+    if (pathParts.length) {
+        const last = pathParts[pathParts.length - 1];
+        if (/\.[a-z0-9]+$/i.test(last) || !last.includes('.')) pathParts.pop();
+    }
+    return '/' + (pathParts.length ? pathParts.join('/') + '/' : '') + 'index.html';
+}
+const siteHomeUrl = resolveSiteHomeUrl();
+document.querySelectorAll('.home-nav').forEach(link => {
+    link.href = siteHomeUrl;
+    link.addEventListener('click', event => {
+        event.preventDefault();
+        window.location.assign(siteHomeUrl);
+    });
+});
+
 const urlParams = new URLSearchParams(window.location.search);
 const AQUARIUM_TYPE = urlParams.get('type') || 'regular';
 const playerName = urlParams.get('player');
@@ -387,6 +452,33 @@ const SPECIES_PROFILES = {
     'Клоун в костюме клоуна': { type: 'generic', speed: 1.0, sizeRange: [25, 40], verticalZone: [0.2, 0.8], schooling: 0.6, shyness: 0.5, dashChance: 0.3 },
     'Судак дурак':        { type: 'predator', speed: 1.0, sizeRange: [40, 54], huntRange: 110, lungeDistance: 50, lungeCooldown: [36000, 60000], lungeDuration: 450, verticalZone: [0.3, 0.9], schooling: 0.9, shyness: 0.5, dashChance: 0.2 },
     'Писклявый пескарь':  { type: 'generic', speed: 0.7, sizeRange: [20, 30], verticalZone: [0.5, 0.95], schooling: 0.6, shyness: 0.6, dashChance: 0.2 },
+
+    // Новогодние виды: профили используют те же состояния, охоту, испуг и стайные силы,
+    // что и обычные рыбы. Все оттенки Ершарика имеют одинаковое поведение.
+    'Лещдинка':             { type: 'grazer', speed: 0.48, sizeRange: [31, 44], verticalZone: [0.55, 0.95], schooling: 0.62, shyness: 0.55, dashChance: 0.08 },
+    'Килька в томате':      { type: 'schooling', speed: 1.25, sizeRange: [13, 21], verticalZone: [0.12, 0.55], schooling: 0.98, shyness: 0.78, dashChance: 0.36 },
+    'Рыбёшка-картошка':     { type: 'schooling', speed: 0.88, sizeRange: [20, 30], verticalZone: [0.2, 0.72], schooling: 0.88, shyness: 0.64, dashChance: 0.23 },
+    'Селедка под шубой':    { type: 'schooling', speed: 1.08, sizeRange: [24, 35], verticalZone: [0.12, 0.62], schooling: 0.96, shyness: 0.62, dashChance: 0.28 },
+    'Уклейка-оливьейка':    { type: 'schooling', speed: 1.18, sizeRange: [15, 24], verticalZone: [0.1, 0.52], schooling: 0.94, shyness: 0.72, dashChance: 0.38 },
+    'Заливная рыба':        { type: 'grazer', speed: 0.38, sizeRange: [28, 42], verticalZone: [0.55, 0.94], schooling: 0.38, shyness: 0.32, dashChance: 0.04 },
+    'Ершарик (оранжевый)':  { type: 'generic', speed: 0.52, sizeRange: [23, 33], verticalZone: [0.35, 0.86], schooling: 0.42, shyness: 0.5, dashChance: 0.12 },
+    'Ершарик (бирюзовый)':  { type: 'generic', speed: 0.52, sizeRange: [23, 33], verticalZone: [0.35, 0.86], schooling: 0.42, shyness: 0.5, dashChance: 0.12 },
+    'Ершарик (синий)':      { type: 'generic', speed: 0.52, sizeRange: [23, 33], verticalZone: [0.35, 0.86], schooling: 0.42, shyness: 0.5, dashChance: 0.12 },
+    'Ершарик (розовый)':    { type: 'generic', speed: 0.52, sizeRange: [23, 33], verticalZone: [0.35, 0.86], schooling: 0.42, shyness: 0.5, dashChance: 0.12 },
+    'Ершарик (фиолетовый)': { type: 'generic', speed: 0.52, sizeRange: [23, 33], verticalZone: [0.35, 0.86], schooling: 0.42, shyness: 0.5, dashChance: 0.12 },
+    'Морской огурчик':      { type: 'bottom', speed: 0.22, sizeRange: [30, 44], bottomBias: 0.98, verticalZone: [0.84, 1.0], schooling: 0, shyness: 0.08, dashChance: 0 },
+    'Карасик-колбасик':     { type: 'grazer', speed: 0.58, sizeRange: [30, 43], verticalZone: [0.42, 0.92], schooling: 0.62, shyness: 0.48, dashChance: 0.12 },
+    'Назойливая мандаринка':{ type: 'generic', speed: 0.62, sizeRange: [22, 34], verticalZone: [0.2, 0.7], schooling: 0.48, shyness: 0.38, dashChance: 0.14 },
+    'Бутерброд с сёмгой':   { type: 'swift', speed: 1.25, sizeRange: [38, 52], verticalZone: [0.12, 0.65], schooling: 0.52, shyness: 0.32, dashChance: 0.28 },
+    'Водочка-селёдочка':    { type: 'schooling', speed: 1.02, sizeRange: [24, 36], verticalZone: [0.15, 0.66], schooling: 0.92, shyness: 0.58, dashChance: 0.26 },
+    'Тунец-грибунец':       { type: 'predator', speed: 1.22, sizeRange: [42, 58], huntRange: 138, lungeDistance: 66, lungeCooldown: [28000, 46000], lungeDuration: 470, verticalZone: [0.12, 0.68], schooling: 0.18, shyness: 0.18, dashChance: 0.26 },
+    'Ель-макрель':          { type: 'schooling', speed: 1.28, sizeRange: [30, 43], verticalZone: [0.12, 0.62], schooling: 0.95, shyness: 0.5, dashChance: 0.32 },
+    'Медузец':              { type: 'generic', speed: 0.34, sizeRange: [34, 48], verticalZone: [0.1, 0.72], schooling: 0.18, shyness: 0.08, dashChance: 0.02 },
+    'Морская звезда':       { type: 'bottom', speed: 0.16, sizeRange: [34, 50], bottomBias: 0.99, verticalZone: [0.9, 1.0], schooling: 0, shyness: 0.05, dashChance: 0 },
+    'Посленовогодний хариус': { type: 'swift', speed: 1.62, sizeRange: [31, 45], verticalZone: [0.08, 0.58], schooling: 0.64, shyness: 0.56, dashChance: 0.42 },
+    'Рыбуля-сосуля':        { type: 'schooling', speed: 0.86, sizeRange: [22, 34], verticalZone: [0.22, 0.75], schooling: 0.76, shyness: 0.64, dashChance: 0.24 },
+    'Краб с палочками':     { type: 'crab', speed: 0.4, sizeRange: [40, 60], verticalZone: [0.3, 0.9], schooling: 0, shyness: 0.1, dashChance: 0 },
+    'Рыба пила':            { type: 'predator', speed: 0.82, sizeRange: [48, 64], huntRange: 128, lungeDistance: 54, lungeCooldown: [38000, 62000], lungeDuration: 520, bottomBias: 0.72, verticalZone: [0.52, 0.96], schooling: 0.08, shyness: 0.12, dashChance: 0.12 },
 };
 
 function getProfile(fishName) {
