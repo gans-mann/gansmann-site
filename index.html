@@ -239,6 +239,38 @@ body {
     .boss-left { flex-direction: column; }
     .boss-size { margin-top: 8px; }
 }
+
+/* Новогодний раздел */
+.record-card.newyear { border-color: rgba(91, 220, 184, 0.38); background: linear-gradient(135deg, rgba(20, 91, 80, 0.3), rgba(15, 29, 42, 0.92)); }
+.record-card.newyear.empty { opacity: .76; }
+.record-card.newyear .record-fish-name { color: #c8fff0; }
+.record-card.newyear.rarity-common { color: rgba(160, 205, 235, .95); border-color: rgba(130, 180, 220, .58); background: linear-gradient(135deg, rgba(55, 100, 140, .3), rgba(15, 29, 42, .92)); }
+.record-card.newyear.rarity-rare { color: rgba(130, 235, 255, .98); border-color: rgba(0, 212, 255, .62); background: linear-gradient(135deg, rgba(0, 120, 160, .32), rgba(15, 29, 42, .92)); }
+.record-card.newyear.rarity-epic { color: rgba(220, 195, 255, .98); border-color: rgba(167, 139, 250, .68); background: linear-gradient(135deg, rgba(105, 70, 155, .32), rgba(15, 29, 42, .92)); }
+.record-card.newyear.rarity-legendary { color: rgba(255, 235, 160, .98); border-color: rgba(255, 215, 0, .78); background: linear-gradient(135deg, rgba(135, 100, 25, .36), rgba(15, 29, 42, .92)); }
+.record-card.newyear.rarity-legendary .card-aura { box-shadow: 0 0 32px rgba(255, 215, 0, .62); opacity: .4; animation: gpuAuraPulse 3s ease-in-out infinite; }
+.record-card.ruffe-group-card { cursor: pointer; border-color: rgba(255, 190, 100, .55); background: linear-gradient(120deg, rgba(255, 139, 55, .20), rgba(53, 142, 194, .18), rgba(177, 115, 218, .2)); }
+.record-card.ruffe-group-card:hover { border-color: #9af4d6; box-shadow: 0 0 24px rgba(90, 230, 190, .25); }
+.ny-variants-overlay { position: fixed; inset: 0; z-index: 9999; display: none; align-items: center; justify-content: center; padding: 18px; background: rgba(3, 10, 18, .82); backdrop-filter: blur(10px); }
+.ny-variants-overlay.show { display: flex; }
+.ny-variants-dialog { width: min(620px, 100%); max-height: min(82vh, 760px); overflow: auto; position: relative; padding: 26px; border-radius: 22px; border: 1px solid rgba(100, 235, 198, .4); background: linear-gradient(155deg, #123c3c, #102333 65%, #17243b); box-shadow: 0 20px 70px rgba(0,0,0,.6), 0 0 36px rgba(64,220,180,.12); }
+.ny-variants-dialog h2 { font-size: 1.35rem; margin: 4px 38px 7px 0; color: #d7fff1; }
+.ny-variants-dialog p { color: rgba(255,255,255,.65); font-size: .85rem; margin-bottom: 18px; }
+.ny-modal-kicker { color: #79e7c4; font-weight: 800; font-size: .72rem; text-transform: uppercase; letter-spacing: 1.3px; }
+.ny-variants-close { position: absolute; right: 15px; top: 15px; width: 36px; height: 36px; border: 1px solid rgba(255,255,255,.18); border-radius: 10px; color: white; background: rgba(255,255,255,.08); cursor: pointer; }
+.ny-variant-list { display: grid; gap: 9px; }
+.ny-variant-row { width: 100%; display: flex; align-items: center; gap: 12px; padding: 11px 13px; border-radius: 13px; background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.1); color: inherit; text-align: left; cursor: pointer; font-family: inherit; }
+.ny-variant-row:hover, .ny-variant-row.selected { border-color: rgba(121, 231, 196, .7); background: rgba(65, 180, 145, .16); }
+.ny-selected-variant { margin-top: 12px; padding: 12px 14px; border: 1px solid rgba(121, 231, 196, .25); border-radius: 12px; background: rgba(121, 231, 196, .07); display: grid; gap: 5px; }
+.ny-selected-variant strong { color: #d7fff1; font-size: .85rem; }
+.ny-selected-variant span { color: rgba(255,255,255,.64); font-size: .72rem; line-height: 1.5; }
+.ny-variant-row img { width: 46px; height: 46px; object-fit: contain; image-rendering: pixelated; }
+.ny-variant-info { display: flex; flex-direction: column; min-width: 0; flex: 1; gap: 4px; }
+.ny-variant-info strong { color: #fff; font-size: .88rem; }
+.ny-variant-info span { color: rgba(255,255,255,.6); font-size: .72rem; }
+.ny-variant-trophy { min-width: 35px; text-align: center; font-size: 1.35rem; }
+@media (max-width: 540px) { .ny-variants-dialog { padding: 22px 15px 16px; } .ny-variant-row { gap: 8px; padding: 9px; } .ny-variant-row img { width: 38px; height: 38px; } .ny-variant-info span { font-size: .66rem; } }
+
 </style>
 </head>
 <body>
@@ -285,6 +317,7 @@ body {
             <button class="filter-btn" data-cat="regular">Обычные (30)</button>
             <button class="filter-btn" data-cat="undead">Нежить (30)</button>
             <button class="filter-btn" data-cat="halloween">Хэллоуин (10)</button>
+            <button class="filter-btn" data-cat="newyear">Новый год (20)</button>
             <input type="text" class="filter-search-input" id="fishFilterInput" placeholder="🔍 Найти рыбу по имени...">
         </div>
 
@@ -300,7 +333,13 @@ body {
             <h3 style="font-size: 1rem; color: #ff9900; margin: 20px 0 10px; font-weight: 700;">🎃 Хэллоуинские рыбы</h3>
             <div class="records-grid" id="recordsHalloween"></div>
         </div>
+        <div id="category-newyear">
+            <h3 style="font-size: 1rem; color: #8debd0; margin: 20px 0 10px; font-weight: 700;">🎄 Новогодние рыбы</h3>
+            <div class="records-grid" id="recordsNewYear"></div>
+        </div>
     </main>
+
+    <div class="ny-variants-overlay" id="newYearVariantsModal" aria-hidden="true"></div>
 
     <footer class="footer">
         <p>Сайт сделан для стрима <a href="https://twitch.tv/gans_mann" target="_blank">gans_mann</a> • Обновление данных в реальном времени</p>
@@ -312,6 +351,16 @@ body {
 const DATA_URL = 'data.json';
 const ALL_FISH = ["Щука", "Форель", "Толстолобик", "Судак", "Сом", "Пескарь", "Окунь", "Налим", "Лосось", "Линь", "Лещ", "Краснопёрка", "Карп", "Карась", "Ёрш", "Уклейка", "Сазан", "Осётр", "Хариус", "Минога", "Голец", "Белый амур", "Сиг", "Змееголов", "Угорь", "Чоп", "Пиранья", "Плотва", "Язь", "Голавль"];
 const HALLOWEEN_FISH = ["Мразь карась", "Назойливая тыковка", "Щука падлюка", "Краб шкраб", "Осётр Пётр", "Удильщик", "Луна в костюме луны", "Клоун в костюме клоуна", "Судак дурак", "Писклявый пескарь"];
+const NEW_YEAR_GROUPS = {
+    common: ["Лещдинка", "Килька в томате", "Рыбёшка-картошка", "Селедка под шубой", "Уклейка-оливьейка", "Заливная рыба", "Ершарик (оранжевый)"],
+    rare: ["Морской огурчик", "Карасик-колбасик", "Назойливая мандаринка", "Бутерброд с сёмгой", "Водочка-селёдочка", "Тунец-грибунец", "Ершарик (бирюзовый)", "Ершарик (синий)"],
+    epic: ["Ель-макрель", "Медузец", "Морская звезда", "Посленовогодний хариус", "Рыбуля-сосуля", "Ершарик (розовый)"],
+    legendary: ["Ершарик (фиолетовый)", "Краб с палочками", "Рыба пила"]
+};
+const RUFFE_VARIANTS = ["Ершарик (оранжевый)", "Ершарик (бирюзовый)", "Ершарик (синий)", "Ершарик (розовый)", "Ершарик (фиолетовый)"];
+const NEW_YEAR_FISH = [...NEW_YEAR_GROUPS.common, ...NEW_YEAR_GROUPS.rare, ...NEW_YEAR_GROUPS.epic, ...NEW_YEAR_GROUPS.legendary];
+const NEW_YEAR_CATALOG = [...NEW_YEAR_FISH.filter(name => !RUFFE_VARIANTS.includes(name)), "Ершарик"];
+const NEW_YEAR_RARITY = Object.fromEntries(Object.entries(NEW_YEAR_GROUPS).flatMap(([rarity, names]) => names.map(name => [name, rarity])));
 const FISH_DATA = {
     'Щука': { min: 10, max: 120, rarity: 'rare' }, 'Форель': { min: 10, max: 70, rarity: 'rare' }, 'Карп': { min: 20, max: 100, rarity: 'rare' }, 'Окунь': { min: 10, max: 40, rarity: 'common' }, 'Сом': { min: 10, max: 250, rarity: 'legendary' }, 'Осётр': { min: 20, max: 200, rarity: 'legendary' }, 'Пиранья': { min: 5, max: 30, rarity: 'legendary' }, 'Лосось': { min: 20, max: 120, rarity: 'epic' }, 'Уклейка': { min: 5, max: 15, rarity: 'common' }, 'Плотва': { min: 7, max: 30, rarity: 'common' }, 'Ёрш': { min: 5, max: 20, rarity: 'common' }, 'Лещ': { min: 15, max: 60, rarity: 'common' }, 'Голавль': { min: 10, max: 60, rarity: 'common' }, 'Язь': { min: 10, max: 60, rarity: 'common' }, 'Линь': { min: 20, max: 50, rarity: 'common' }, 'Судак': { min: 10, max: 90, rarity: 'rare' }, 'Голец': { min: 20, max: 60, rarity: 'common' }, 'Сиг': { min: 20, max: 60, rarity: 'rare' }, 'Хариус': { min: 20, max: 50, rarity: 'rare' }, 'Змееголов': { min: 20, max: 100, rarity: 'rare' }, 'Налим': { min: 20, max: 80, rarity: 'rare' }, 'Минога': { min: 15, max: 40, rarity: 'epic' }, 'Толстолобик': { min: 10, max: 100, rarity: 'epic' }, 'Белый амур': { min: 30, max: 120, rarity: 'epic' }, 'Угорь': { min: 20, max: 150, rarity: 'epic' }, 'Чоп': { min: 5, max: 30, rarity: 'common' }, 'Сазан': { min: 20, max: 100, rarity: 'epic' }, 'Карась': { min: 10, max: 40, rarity: 'common' }, 'Краснопёрка': { min: 5, max: 35, rarity: 'common' }, 'Пескарь': { min: 5, max: 15, rarity: 'common' },
     'Мразь карась': { min: 10, max: 40, rarity: 'rare' }, 'Назойливая тыковка': { min: 10, max: 30, rarity: 'common' }, 'Щука падлюка': { min: 30, max: 100, rarity: 'rare' }, 'Краб шкраб': { min: 10, max: 40, rarity: 'epic' }, 'Осётр Пётр': { min: 50, max: 180, rarity: 'legendary' }, 'Удильщик': { min: 20, max: 80, rarity: 'legendary' }, 'Луна в костюме луны': { min: 20, max: 60, rarity: 'epic' }, 'Клоун в костюме клоуна': { min: 10, max: 40, rarity: 'rare' }, 'Судак дурак': { min: 20, max: 70, rarity: 'rare' }, 'Писклявый пескарь': { min: 5, max: 20, rarity: 'common' }, 'Босс Лосось': { min: 2000, max: 2000, rarity: 'boss' }
@@ -349,6 +398,8 @@ function applyData(data, silent) {
 
     window._lifetimeCatches = data._lifetimeCatches || null;
     window._personalRecords = data._personalRecords || null;
+    window._newYearCollection = data._newYearCollection || {};
+    window._records = data._records || {};
 
     if (data._stats) {
         renderStats(data._stats);
@@ -446,6 +497,7 @@ function renderRecords(records) {
     document.getElementById('recordsRegular').innerHTML = buildFishCards(ALL_FISH, records, false, false);
     document.getElementById('recordsUndead').innerHTML = buildFishCards(ALL_FISH, records, true, false);
     document.getElementById('recordsHalloween').innerHTML = buildFishCards(HALLOWEEN_FISH, records, false, true);
+    document.getElementById('recordsNewYear').innerHTML = buildNewYearCards(records);
     applyFishFilter();
 }
 
@@ -460,14 +512,14 @@ function buildFishCards(fishNames, records, isUndead, isHalloween) {
         let extraClass = isUndead ? 'undead' : (isHalloween ? 'halloween' : '');
 
         if (r) {
-            const isTrophy = info.max > 0 && r.size >= info.max;
+            const trophy = getTrophyBadge(r);
             const tooltip = `${isUndead ? '🧟' : (isHalloween ? '🎃' : '🎣')} Поймано за всё время: ${lifetime}`;
             return `
                 <div class="record-card ${extraClass} rarity-${rarity}" data-name="${escapeHtml(fullName).toLowerCase()}" data-tooltip="${tooltip}">
                     <div class="card-aura"></div>
                     <img src="${icon}" class="record-icon">
                     <div class="record-info">
-                        <div class="record-fish-name"><span>${escapeHtml(baseName)}</span>${isTrophy ? '<span class="trophy-badge">🏆</span>' : ''}</div>
+                        <div class="record-fish-name"><span>${escapeHtml(baseName)}</span>${trophy ? `<span class="trophy-badge" title="${trophy.label}">${trophy.icon}</span>` : ''}</div>
                         <div class="record-holder-text">@${escapeHtml(r.holder)}</div>
                     </div>
                     <div class="record-size-wrap"><div class="record-size-val">${r.size} см</div></div>
@@ -487,6 +539,112 @@ function buildFishCards(fishNames, records, isUndead, isHalloween) {
     }).join('');
 }
 
+function getTrophyBadge(record) {
+    if (!record) return null;
+    const level = String(record.trophyLevel || '').toLowerCase();
+    const tier = Number(record.trophyTier || ({ bronze: 1, silver: 2, gold: 3 }[level] || 0));
+    const map = {
+        1: { icon: '🥉', label: 'Бронза' },
+        2: { icon: '🥈', label: 'Серебро' },
+        3: { icon: '🥇', label: 'Золото' }
+    };
+    return map[tier] || null;
+}
+
+function buildNewYearCards(records) {
+    return NEW_YEAR_CATALOG.map(name => {
+        const isRuffe = name === 'Ершарик';
+        if (isRuffe) {
+            const lifetime = RUFFE_VARIANTS.reduce((sum, variant) => sum + getLifetimeCount(variant), 0);
+            return `<div class="record-card newyear ruffe-group-card" data-name="ершарик" data-newyear-variants="true" role="button" tabindex="0" title="Нажмите, чтобы посмотреть статистику пяти вариантов">
+                <div class="card-aura"></div><img src="${getFishIcon(RUFFE_VARIANTS[0])}" class="record-icon" alt="Ершарик">
+                <div class="record-info"><div class="record-fish-name"><span>Ершарик</span></div><div class="record-holder-text">5 цветовых вариантов</div></div>
+                <div class="record-size-wrap"><div class="record-size-val">${lifetime} уловов</div></div>
+            </div>`;
+        }
+        const r = records[name] || null;
+        const rarity = NEW_YEAR_RARITY[name] || 'common';
+        const trophy = getTrophyBadge(r);
+        const lifetime = getLifetimeCount(name);
+        const tooltip = `🎄 Поймано за всё время: ${lifetime}`;
+        if (r) return `<div class="record-card newyear rarity-${rarity}" data-name="${escapeHtml(name).toLowerCase()}" data-tooltip="${tooltip}">
+            <div class="card-aura"></div><img src="${getFishIcon(name)}" class="record-icon" alt="${escapeHtml(name)}">
+            <div class="record-info"><div class="record-fish-name"><span>${escapeHtml(name)}</span>${trophy ? `<span class="trophy-badge" title="${trophy.label}">${trophy.icon}</span>` : ''}</div>
+            <div class="record-holder-text">@${escapeHtml(r.holder || '—')}</div></div><div class="record-size-wrap"><div class="record-size-val">${r.size != null ? `${r.size} см` : '—'}</div></div>
+        </div>`;
+        return `<div class="record-card newyear empty rarity-${rarity}" data-name="${escapeHtml(name).toLowerCase()}" data-tooltip="Рекорд ещё не передан">
+            <div class="card-aura"></div><img src="${getFishIcon(name)}" class="record-icon" alt="${escapeHtml(name)}">
+            <div class="record-info"><div class="record-fish-name"><span>${escapeHtml(name)}</span></div><div class="record-holder-text">нет рекорда</div></div>
+            <div class="record-size-wrap"><div class="record-size-val">— см</div></div>
+        </div>`;
+    }).join('');
+}
+
+function showNewYearVariantsModal() {
+    const root = document.getElementById('newYearVariantsModal');
+    const records = window._records || {};
+    const rows = RUFFE_VARIANTS.map(name => {
+        const r = records[name] || null;
+        const rarity = NEW_YEAR_RARITY[name];
+        const trophy = getTrophyBadge(r);
+        const recordText = r && r.size != null ? `${r.size} см · @${escapeHtml(r.holder || '—')}` : 'Глобальный рекорд ещё не установлен';
+        return `<button type="button" class="ny-variant-row rarity-${rarity}" data-home-variant="${escapeHtml(name)}" aria-pressed="false"><img src="${getFishIcon(name)}" alt="${escapeHtml(name)}">
+            <span class="ny-variant-info"><strong>${escapeHtml(name)}</strong><span>${getLifetimeCount(name)} уловов · ${recordText}</span></span>
+            <span class="ny-variant-trophy">${trophy ? `<span title="${trophy.label}">${trophy.icon}</span>` : '<span>—</span>'}</span>
+        </button>`;
+    }).join('');
+    root.innerHTML = `<div class="ny-variants-dialog" role="dialog" aria-modal="true" aria-labelledby="nyVariantsTitle">
+        <button class="ny-variants-close" type="button" aria-label="Закрыть">✕</button>
+        <div class="ny-modal-kicker">🎄 Новогодняя коллекция</div><h2 id="nyVariantsTitle">Ершарик — пять вариантов</h2>
+        <p>Каждый цвет учитывается отдельно в статистике уловов и рекордах.</p>
+        <div class="ny-variant-list">${rows}</div>
+        <div class="ny-selected-variant" aria-live="polite">Выберите цвет Ершарика, чтобы посмотреть его рекорд отдельно</div>
+    </div>`;
+    const selectVariant = name => {
+        root.querySelectorAll('[data-home-variant]').forEach(button => {
+            const selected = button.getAttribute('data-home-variant') === name;
+            button.classList.toggle('selected', selected);
+            button.setAttribute('aria-pressed', selected ? 'true' : 'false');
+        });
+        const record = records[name] || null;
+        const tier = getTrophyBadge(record);
+        const details = record && record.size != null
+            ? `Глобальный рекорд: ${record.size} см · рекордсмен @${escapeHtml(record.holder || '—')}`
+            : 'Глобальный рекорд пока не передан';
+        root.querySelector('.ny-selected-variant').innerHTML = `<strong>${escapeHtml(name)}</strong><span>${getLifetimeCount(name)} уловов за всё время · ${details}${tier ? ` · ${tier.icon} ${tier.label}` : ''}</span>`;
+    };
+    root.querySelector('.ny-variant-list').addEventListener('click', e => {
+        const button = e.target.closest('[data-home-variant]');
+        if (button) selectVariant(button.getAttribute('data-home-variant'));
+    });
+    selectVariant(RUFFE_VARIANTS[0]);
+    root.classList.add('show');
+    root.setAttribute('aria-hidden', 'false');
+}
+
+const newYearVariantsModal = document.getElementById('newYearVariantsModal');
+newYearVariantsModal.addEventListener('click', e => {
+    if (e.target === newYearVariantsModal || e.target.closest('.ny-variants-close')) {
+        newYearVariantsModal.classList.remove('show');
+        newYearVariantsModal.setAttribute('aria-hidden', 'true');
+    }
+});
+document.getElementById('recordsNewYear').addEventListener('click', e => {
+    const card = e.target.closest('[data-newyear-variants]');
+    if (card) showNewYearVariantsModal();
+});
+document.getElementById('recordsNewYear').addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('[data-newyear-variants]')) {
+        e.preventDefault(); showNewYearVariantsModal();
+    }
+});
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+        newYearVariantsModal.classList.remove('show');
+        newYearVariantsModal.setAttribute('aria-hidden', 'true');
+    }
+});
+
 document.querySelectorAll('.filter-btn').forEach(btn => {
     btn.addEventListener('click', () => {
         document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
@@ -502,11 +660,13 @@ function applyFishFilter() {
     const reg = document.getElementById('category-regular');
     const und = document.getElementById('category-undead');
     const hal = document.getElementById('category-halloween');
+    const ny = document.getElementById('category-newyear');
 
-    if (activeCategory === 'all') { reg.style.display = ''; und.style.display = ''; hal.style.display = ''; }
-    else if (activeCategory === 'regular') { reg.style.display = ''; und.style.display = 'none'; hal.style.display = 'none'; }
-    else if (activeCategory === 'undead') { reg.style.display = 'none'; und.style.display = ''; hal.style.display = 'none'; }
-    else if (activeCategory === 'halloween') { reg.style.display = 'none'; und.style.display = 'none'; hal.style.display = ''; }
+    if (activeCategory === 'all') { reg.style.display = ''; und.style.display = ''; hal.style.display = ''; ny.style.display = ''; }
+    else if (activeCategory === 'regular') { reg.style.display = ''; und.style.display = 'none'; hal.style.display = 'none'; ny.style.display = 'none'; }
+    else if (activeCategory === 'undead') { reg.style.display = 'none'; und.style.display = ''; hal.style.display = 'none'; ny.style.display = 'none'; }
+    else if (activeCategory === 'halloween') { reg.style.display = 'none'; und.style.display = 'none'; hal.style.display = ''; ny.style.display = 'none'; }
+    else if (activeCategory === 'newyear') { reg.style.display = 'none'; und.style.display = 'none'; hal.style.display = 'none'; ny.style.display = ''; }
 
     document.querySelectorAll('.record-card').forEach(card => {
         const name = card.getAttribute('data-name') || '';
