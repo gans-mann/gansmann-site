@@ -368,11 +368,37 @@ function loadAndRender(silent) {
             else if (!silent) loadingBox.innerHTML = '<span style="color:#ff6b6b;">⚠️ Не удалось загрузить данные игры</span>';
         });
 }
+function getTotalLifetimeCatches() {
+    if (!window._lifetimeCatches) return 0;
 
+    let total = 0;
+
+    for (const player in window._lifetimeCatches) {
+        const playerCatches = window._lifetimeCatches[player];
+
+        if (!playerCatches || typeof playerCatches !== 'object') continue;
+
+        for (const fish in playerCatches) {
+            total += Number(playerCatches[fish]) || 0;
+        }
+    }
+
+    return total;
+}
 function renderStats(stats) {
+    const totalFish = getTotalLifetimeCatches();
+
     document.getElementById('statsGrid').innerHTML = `
-        <div class="stat-card"><div class="stat-icon">🐟</div><div class="stat-val">${stats.totalFish || 0}</div><div class="stat-lbl">Рыб выловлено</div></div>
-        <div class="stat-card"><div class="stat-icon">👥</div><div class="stat-val">${stats.totalPlayers || 0}</div><div class="stat-lbl">Всего рыбаков</div></div>
+        <div class="stat-card">
+            <div class="stat-icon">🐟</div>
+            <div class="stat-val">${totalFish}</div>
+            <div class="stat-lbl">Рыб выловлено</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">👥</div>
+            <div class="stat-val">${stats.totalPlayers || 0}</div>
+            <div class="stat-lbl">Всего рыбаков</div>
+        </div>
     `;
 }
 
