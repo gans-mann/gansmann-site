@@ -567,12 +567,35 @@ function getTrophyBadge(record) {
     return map[tier] || null;
 }
 
+function getNewYearRecord(name, records) {
+    const globalRecord = records[name] || null;
+    if (globalRecord && globalRecord.size != null) return globalRecord;
+
+    const personalRecords = window._personalRecords || {};
+    const normalize = value => String(value || '').toLowerCase().replace(/ё/g, 'е').trim();
+    const target = normalize(name);
+    let best = null;
+
+    for (const key of Object.keys(personalRecords)) {
+        const separator = key.indexOf('|');
+        if (separator < 0 || normalize(key.slice(separator + 1)) !== target) continue;
+
+        const size = Number(personalRecords[key]);
+        if (!Number.isFinite(size)) continue;
+        if (!best || size > best.size) {
+            best = { size, holder: key.slice(0, separator) };
+        }
+    }
+
+    return best ? Object.assign({}, globalRecord || {}, best) : globalRecord;
+}
+
 function buildNewYearCards(records) {
     return NEW_YEAR_CATALOG.map(name => {
         if (name === 'Ершарик') {
             const totalLifetime = RUFFE_VARIANTS.reduce((sum, variant) => sum + getLifetimeCount(variant), 0);
             const selectedName = RUFFE_VARIANTS.includes(selectedRuffeVariant) ? selectedRuffeVariant : RUFFE_VARIANTS[0];
-            const selectedRecord = records[selectedName] || null;
+            const selectedRecord = getNewYearRecord(selectedName, records);
             const selectedTrophy = getTrophyBadge(selectedRecord);
             const colorLabel = selectedName.match(/\(([^)]+)\)/)?.[1] || 'оранжевый';
             const selectedTrophyHtml = selectedTrophy
@@ -588,7 +611,7 @@ function buildNewYearCards(records) {
                 '</div>';
         }
 
-        const record = records[name] || null;
+        const record = getNewYearRecord(name, records);
         const hasRecordSize = !!record && record.size != null;
         const rarity = NEW_YEAR_RARITY[name] || 'common';
         const trophy = getTrophyBadge(record);
@@ -617,7 +640,7 @@ function updateHomepageRuffeCard(name, records) {
     const card = document.querySelector('#recordsNewYear [data-newyear-variants]');
     if (!card) return;
 
-    const record = records[name] || null;
+    const record = getNewYearRecord(name, records);
     const trophy = getTrophyBadge(record);
     const colorLabel = name.match(/\(([^)]+)\)/)?.[1] || 'оранжевый';
     const icon = card.querySelector('.record-icon');
@@ -651,7 +674,7 @@ function showNewYearVariantsModal() {
     const root = document.getElementById('newYearVariantsModal');
     const records = window._records || {};
     const rows = RUFFE_VARIANTS.map(name => {
-        const record = records[name] || null;
+        const record = getNewYearRecord(name, records);
         const rarity = NEW_YEAR_RARITY[name];
         const trophy = getTrophyBadge(record);
         const lifetime = getLifetimeCount(name);
