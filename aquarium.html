@@ -474,7 +474,7 @@ const SPECIES_PROFILES = {
     'Тунец-грибунец':       { type: 'predator', speed: 1.22, sizeRange: [42, 58], huntRange: 138, lungeDistance: 66, lungeCooldown: [28000, 46000], lungeDuration: 470, verticalZone: [0.12, 0.68], schooling: 0.18, shyness: 0.18, dashChance: 0.26 },
     'Ель-макрель':          { type: 'schooling', speed: 1.28, sizeRange: [30, 43], verticalZone: [0.12, 0.62], schooling: 0.95, shyness: 0.5, dashChance: 0.32 },
     'Медузец':              { type: 'generic', speed: 0.34, sizeRange: [34, 48], verticalZone: [0.1, 0.72], schooling: 0.18, shyness: 0.08, dashChance: 0.02 },
-    'Морская звезда':       { type: 'bottom', speed: 0.16, sizeRange: [34, 50], bottomBias: 0.99, verticalZone: [0.9, 1.0], schooling: 0, shyness: 0.05, dashChance: 0 },
+    'Морская звезда':       { type: 'starfish', speed: 0.12, sizeRange: [34, 50], bottomBias: 1, verticalZone: [0.96, 1.0], schooling: 0, shyness: 0, dashChance: 0 },
     'Посленовогодний хариус': { type: 'swift', speed: 1.62, sizeRange: [31, 45], verticalZone: [0.08, 0.58], schooling: 0.64, shyness: 0.56, dashChance: 0.42 },
     'Рыбуля-сосуля':        { type: 'schooling', speed: 0.86, sizeRange: [22, 34], verticalZone: [0.22, 0.75], schooling: 0.76, shyness: 0.64, dashChance: 0.24 },
     'Краб с палочками':     { type: 'crab', speed: 0.4, sizeRange: [40, 60], verticalZone: [0.3, 0.9], schooling: 0, shyness: 0.1, dashChance: 0 },
@@ -789,6 +789,17 @@ class Fish {
         this.isSchooled = false; this.isProtected = false;
         this.flockLeader = null; this.opportunisticSchool = null;
         this.foodTarget = null;
+
+        if (this.type === 'starfish') {
+            this.vx = 0;
+            this.vy = 0;
+            this.dir = Math.random() > 0.5 ? 1 : -1;
+            this.starAngle = Math.random() * Math.PI * 2;
+            this.starRotationSpeed = (Math.random() - 0.5) * 0.00005;
+            this.starDirection = this.dir;
+            this.starMoveTimer = 1800 + Math.random() * 3000;
+            this.starPauseTimer = 0;
+        }
 
         this.jumpCooldown = Math.random() * 3000;
         this.jumpTimer = 0;
@@ -1144,6 +1155,11 @@ class Fish {
         if (this._lungeSignal > 0) this._lungeSignal -= dt;
         if (this.lockedSchoolTimer > 0) { this.lockedSchoolTimer -= dt; if (this.lockedSchoolTimer <= 0) this.lockedSchoolName = null; }
 
+        if (this.type === 'starfish') {
+            this.updateStarfish(dt, s);
+            return;
+        }
+
         if (this.isBoss) {
             this.updateBoss(dt, s);
             this.vx *= 0.985; this.vy *= 0.985;
@@ -1362,6 +1378,41 @@ class Fish {
         if (this.flockLeader === this) this._lungeSignal = 1200;
     }
 
+    updateStarfish(dt, s) {
+        // Морская звезда не плавает в толще воды: медленно ползёт по песку,
+        // ненадолго останавливается и постепенно меняет направление.
+        const margin = this.size * 0.55 + 14;
+        const floorY = VIRTUAL_HEIGHT - 130 - this.size * 0.42;
+        this.y += (floorY - this.y) * Math.min(1, 0.08 * s);
+        this.vy = 0;
+
+        if (this.starPauseTimer > 0) {
+            this.starPauseTimer = Math.max(0, this.starPauseTimer - dt);
+        } else {
+            this.starMoveTimer -= dt;
+            this.x += this.starDirection * 0.12 * s;
+            if (this.starMoveTimer <= 0) {
+                this.starPauseTimer = 1300 + Math.random() * 2300;
+                this.starMoveTimer = 2200 + Math.random() * 3600;
+                if (Math.random() < 0.7) this.starDirection *= -1;
+                else this.starDirection = Math.random() > 0.5 ? 1 : -1;
+            }
+        }
+
+        if (this.x < margin) {
+            this.x = margin;
+            this.starDirection = 1;
+            this.starPauseTimer = Math.max(this.starPauseTimer, 900);
+        } else if (this.x > VIRTUAL_WIDTH - margin) {
+            this.x = VIRTUAL_WIDTH - margin;
+            this.starDirection = -1;
+            this.starPauseTimer = Math.max(this.starPauseTimer, 900);
+        }
+
+        this.dir = this.starDirection;
+        this.starAngle += this.starRotationSpeed * dt;
+    }
+
     updateBottom(dt, s) {
         if (this.wanderTimer <= 0 || !this.wanderTarget) {
             const [vzTop, vzBottom] = this.profile.verticalZone || [0.7, 1.0];
@@ -1463,7 +1514,8 @@ class Fish {
     }
 
     draw(ctx) {
-        const bob = this.type === 'crab' ? 0 : Math.sin(this.phase) * this.bobAmp;
+        const isStarfish = this.type === 'starfish';
+        const bob = (this.type === 'crab' || isStarfish) ? 0 : Math.sin(this.phase) * this.bobAmp;
         const screenX = this.x * camScale + camX;
         const screenY = (this.y + bob) * camScale + camY;
         const screenSize = this.size * camScale;
@@ -1478,7 +1530,11 @@ class Fish {
             drawSize = screenSize * pulse;
         }
 
-        if (this.dir > 0) {
+        if (isStarfish) {
+            ctx.translate(screenX, screenY);
+            ctx.rotate(this.starAngle);
+            ctx.drawImage(this.icon, -drawSize / 2, -drawSize / 2, drawSize, drawSize);
+        } else if (this.dir > 0) {
             ctx.translate(screenX, screenY);
             ctx.scale(-1, 1);
             ctx.drawImage(this.icon, -drawSize / 2, -drawSize / 2, drawSize, drawSize);
