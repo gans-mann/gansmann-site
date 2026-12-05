@@ -82,7 +82,7 @@ body {
 }
 .twitch-link:hover { background: linear-gradient(135deg, #a15aff, #734bc2); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(145, 70, 255, 0.55); }
 
-.collection-progress { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.collection-progress { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
 .progress-block { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 10px; }
 .progress-block.undead { background: rgba(120,90,60,0.08); border-color: rgba(120,90,60,0.3); }
 .progress-block.halloween { background: rgba(255,100,0,0.1); border-color: rgba(255,100,0,0.4); }
@@ -96,7 +96,7 @@ body {
 .progress-block.undead .progress-fill { background: linear-gradient(90deg, #6a7a4a, #a8b878); }
 .progress-block.halloween .progress-fill { background: linear-gradient(90deg, #ff8c00, #ffd700); }
 
-.stats-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
 .stat-box { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 10px; text-align: center; }
 .stat-box .stat-icon { font-size: 1.2rem; margin-bottom: 3px; }
 .stat-box .stat-value { font-size: 1.3rem; font-weight: 900; color: var(--accent-cyan); line-height: 1; margin-bottom: 3px; }
@@ -289,8 +289,8 @@ body {
     .header h1 { font-size: 1.5rem; }
     .player-card { padding: 12px; border-radius: 14px; }
     .player-header { flex-direction: column; text-align: center; }
-    .collection-progress { grid-template-columns: 1fr; }
-    .stats-grid { grid-template-columns: 1fr; }
+    .collection-progress { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .fish-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
     .fish-icon { width: 44px; height: 44px; }
     .modal-fish-icon { width: 120px; height: 120px; }
@@ -303,15 +303,58 @@ body {
     .filter-bar { flex-direction: column; align-items: stretch; }
     .filter-btn { width: 100%; text-align: center; }
 }
+
+/* Новогодняя коллекция */
+.progress-block.newyear { background: rgba(35, 155, 125, .10); border-color: rgba(85, 220, 185, .35); }
+.progress-block.newyear .progress-header .count { color: #79e7c4; }
+.progress-block.newyear .progress-fill { background: linear-gradient(90deg, #2aab8f, #a4f3d9); }
+.fish-section.newyear-section h3::before { background: linear-gradient(135deg, #55d9b4, #e0fff4); }
+.fish-item.newyear:not(.not-caught) { color: #c7ffed; border-color: rgba(86, 220, 183, .6); background: linear-gradient(145deg, rgba(20, 105, 85, .36), rgba(14, 34, 43, .8)); box-shadow: 0 4px 16px rgba(0, 0, 0, .25), 0 0 16px rgba(80, 220, 180, .1); }
+.fish-item.newyear-ruffarik:not(.not-caught) { color: #fff0d6; border-color: rgba(255, 183, 105, .68); background: linear-gradient(120deg, rgba(255, 145, 65, .18), rgba(60, 170, 210, .18), rgba(175, 115, 215, .18)); }
+.aquarium-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.aquarium-actions .aquarium-single-btn { margin-bottom: 0; }
+.newyear-aquarium-btn { border-color: rgba(90, 225, 185, .65); background: linear-gradient(135deg, rgba(30, 145, 115, .34), rgba(0, 212, 255, .12)); box-shadow: 0 4px 16px rgba(70, 220, 175, .16); }
+.newyear-stat { border-color: rgba(90, 225, 185, .28); }
+.aquarium-actions { grid-template-columns: 1fr; }
+.ny-player-picker-subtitle { margin: 8px 0 18px; color: var(--text-secondary); font-size: .8rem; line-height: 1.5; }
+.fish-modal-shell { width: min(540px, 100%); display: flex; align-items: center; justify-content: center; gap: 12px; pointer-events: none; }
+.fish-modal-shell > * { pointer-events: auto; }
+.fish-modal-shell .fish-modal { flex: 1 1 540px; min-width: 0; }
+#fishModal.ny-ruffarik-open .fish-modal-shell { width: min(660px, 100%); }
+.ny-ruffe-side-selector { display: none; flex: 0 0 82px; flex-direction: column; justify-content: center; align-items: stretch; gap: 9px; padding: 10px 8px; border: 1px solid rgba(125, 225, 215, .42); border-radius: 18px; background: linear-gradient(160deg, rgba(22, 52, 70, .92), rgba(11, 25, 40, .96)); box-shadow: 0 18px 48px rgba(0,0,0,.55), 0 0 24px rgba(75, 215, 190, .12); }
+#fishModal.ny-ruffarik-open .ny-ruffe-side-selector { display: flex; }
+.ny-ruffe-side-label { color: rgba(210, 245, 240, .7); font-size: .56rem; text-transform: uppercase; text-align: center; letter-spacing: 1.4px; font-weight: 800; margin-bottom: 1px; }
+.ny-ruffe-switch { width: 100%; min-height: 58px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1px; padding: 5px 3px; border-radius: 11px; border: 1px solid rgba(255,255,255,.13); background: rgba(255,255,255,.055); color: #fff; cursor: pointer; transition: .2s ease; font-family: inherit; }
+.ny-ruffe-switch img { width: 39px; height: 33px; object-fit: contain; image-rendering: pixelated; }
+.ny-ruffe-switch span { font-size: .55rem; font-weight: 800; line-height: 1.05; color: rgba(240,250,255,.8); }
+.ny-ruffe-switch:hover { transform: translateX(2px); border-color: rgba(135, 245, 220, .8); background: rgba(70, 200, 170, .16); }
+.ny-ruffe-switch.selected { border-color: #73e8ce; background: linear-gradient(135deg, rgba(40, 175, 145, .33), rgba(40, 120, 160, .22)); box-shadow: 0 0 16px rgba(100, 235, 200, .22); }
+@media (max-width: 700px) {
+    .aquarium-actions { grid-template-columns: 1fr; }
+    #fishModal.ny-ruffarik-open { align-items: flex-start; overflow-y: auto; }
+    #fishModal.ny-ruffarik-open .fish-modal-shell { flex-direction: column; width: min(540px, 100%); gap: 10px; margin: auto; }
+    #fishModal.ny-ruffarik-open .fish-modal-shell .fish-modal { flex: 0 0 auto; }
+    #fishModal.ny-ruffarik-open .ny-ruffe-side-selector { width: 100%; flex: 0 0 auto; flex-direction: row; justify-content: space-around; padding: 8px; }
+    .ny-ruffe-side-label { display: none; }
+    .ny-ruffe-switch { flex: 1 1 0; min-height: 58px; }
+    .ny-ruffe-switch:hover { transform: translateY(-2px); }
+}
+@media (max-width: 420px) {
+    #fishModal.ny-ruffarik-open { padding: 10px; }
+    #fishModal.ny-ruffarik-open .fish-modal { padding: 24px 14px 18px; }
+    .ny-ruffe-switch img { width: 32px; height: 29px; }
+    .ny-ruffe-switch span { font-size: .48rem; }
+}
+
 </style>
 </head>
 <body>
 <div class="container">
     <div class="header">
-        <a href="index.html" style="text-decoration:none;">
+        <a href="index.html" class="home-nav" style="text-decoration:none;">
             <h1>🎣 Инвентарь рыбака</h1>
         </a>
-        <p class="subtitle">Личная статистика · <a href="index.html">← на главную</a></p>
+        <p class="subtitle">Личная статистика · <a href="index.html" class="home-nav">← на главную</a></p>
     </div>
 
     <div class="player-card" id="playerCard">
@@ -324,7 +367,10 @@ body {
 </div>
 
 <div class="modal-overlay" id="fishModal">
-    <div class="fish-modal" id="fishModalContent"></div>
+    <div class="fish-modal-shell" id="fishModalShell">
+        <div class="fish-modal" id="fishModalContent"></div>
+        <div class="ny-ruffe-side-selector" id="nyRuffeSideSelector" aria-label="Цвет Ершарика"></div>
+    </div>
 </div>
 
 <script src="./fish-icons.js"></script>
@@ -344,10 +390,41 @@ function findNormalized(obj, targetKey) {
 const ALL_FISH = ["Щука", "Форель", "Толстолобик", "Судак", "Сом", "Пескарь", "Окунь", "Налим", "Лосось", "Линь", "Лещ", "Краснопёрка", "Карп", "Карась", "Ёрш", "Уклейка", "Сазан", "Осётр", "Хариус", "Минога", "Голец", "Белый амур", "Сиг", "Змееголов", "Угорь", "Чоп", "Пиранья", "Плотва", "Язь", "Голавль"];
 const HALLOWEEN_FISH = ["Мразь карась", "Назойливая тыковка", "Щука падлюка", "Краб шкраб", "Осётр Пётр", "Удильщик", "Луна в костюме луны", "Клоун в костюме клоуна", "Судак дурак", "Писклявый пескарь"];
 const BOSS_FISH = ["Босс Лосось"];
+const NEW_YEAR_GROUPS = {
+    common: ["Лещдинка", "Килька в томате", "Рыбёшка-картошка", "Селедка под шубой", "Уклейка-оливьейка", "Заливная рыба", "Ершарик (оранжевый)"],
+    rare: ["Морской огурчик", "Карасик-колбасик", "Назойливая мандаринка", "Бутерброд с сёмгой", "Водочка-селёдочка", "Тунец-грибунец", "Ершарик (бирюзовый)", "Ершарик (синий)"],
+    epic: ["Ель-макрель", "Медузец", "Морская звезда", "Посленовогодний хариус", "Рыбуля-сосуля", "Ершарик (розовый)"],
+    legendary: ["Ершарик (фиолетовый)", "Краб с палочками", "Рыба пила"]
+};
+const RUFFE_VARIANTS = ["Ершарик (оранжевый)", "Ершарик (бирюзовый)", "Ершарик (синий)", "Ершарик (розовый)", "Ершарик (фиолетовый)"];
+const NEW_YEAR_FISH = [...NEW_YEAR_GROUPS.common, ...NEW_YEAR_GROUPS.rare, ...NEW_YEAR_GROUPS.epic, ...NEW_YEAR_GROUPS.legendary];
+const NEW_YEAR_CATALOG = [...NEW_YEAR_FISH.filter(name => !RUFFE_VARIANTS.includes(name)), "Ершарик"];
+const NEW_YEAR_RARITY = Object.fromEntries(Object.entries(NEW_YEAR_GROUPS).flatMap(([rarity, names]) => names.map(name => [normalizeKey(name), rarity])));
+function isNewYearFish(name) { return NEW_YEAR_FISH.some(fish => normalizeKey(fish) === normalizeKey(name)); }
+function getNewYearCollectionList(name) {
+    const entry = findNormalized(window._newYearCollection || {}, name);
+    return Array.isArray(entry?.value) ? entry.value : [];
+}
+function getNewYearCollectionSet(name) {
+    return new Set(getNewYearCollectionList(name).map(value => normalizeKey(value)));
+}
+function hasNewYearCollectionFish(set, fishName) {
+    if (normalizeKey(fishName) === normalizeKey('Ершарик')) {
+        return set.has(normalizeKey('Ершарик')) || RUFFE_VARIANTS.some(variant => set.has(normalizeKey(variant)));
+    }
+    return set.has(normalizeKey(fishName));
+}
+function getRuffeInventoryCount(inventory) {
+    return RUFFE_VARIANTS.reduce((sum, name) => sum + (Number(findNormalized(inventory, name)?.value) || 0), 0);
+}
 
 const FISH_DATA = {
     'Щука': { min: 10, max: 120, rarity: 'rare' }, 'Форель': { min: 10, max: 70, rarity: 'rare' }, 'Карп': { min: 20, max: 100, rarity: 'rare' }, 'Окунь': { min: 10, max: 40, rarity: 'common' }, 'Сом': { min: 10, max: 250, rarity: 'legendary' }, 'Осётр': { min: 20, max: 200, rarity: 'legendary' }, 'Пиранья': { min: 5, max: 30, rarity: 'legendary' }, 'Лосось': { min: 20, max: 120, rarity: 'epic' }, 'Уклейка': { min: 5, max: 15, rarity: 'common' }, 'Плотва': { min: 7, max: 30, rarity: 'common' }, 'Ёрш': { min: 5, max: 20, rarity: 'common' }, 'Лещ': { min: 15, max: 60, rarity: 'common' }, 'Голавль': { min: 10, max: 60, rarity: 'common' }, 'Язь': { min: 10, max: 60, rarity: 'common' }, 'Линь': { min: 20, max: 50, rarity: 'common' }, 'Судак': { min: 10, max: 90, rarity: 'rare' }, 'Голец': { min: 20, max: 60, rarity: 'common' }, 'Сиг': { min: 20, max: 60, rarity: 'rare' }, 'Хариус': { min: 20, max: 50, rarity: 'rare' }, 'Змееголов': { min: 20, max: 100, rarity: 'rare' }, 'Налим': { min: 20, max: 80, rarity: 'rare' }, 'Минога': { min: 15, max: 40, rarity: 'epic' }, 'Толстолобик': { min: 10, max: 100, rarity: 'epic' }, 'Белый амур': { min: 30, max: 120, rarity: 'epic' }, 'Угорь': { min: 20, max: 150, rarity: 'epic' }, 'Чоп': { min: 5, max: 30, rarity: 'common' }, 'Сазан': { min: 20, max: 100, rarity: 'epic' }, 'Карась': { min: 10, max: 40, rarity: 'common' }, 'Краснопёрка': { min: 5, max: 35, rarity: 'common' }, 'Пескарь': { min: 5, max: 15, rarity: 'common' },
     'Мразь карась': { min: 10, max: 40, rarity: 'rare' }, 'Назойливая тыковка': { min: 10, max: 30, rarity: 'common' }, 'Щука падлюка': { min: 30, max: 100, rarity: 'rare' }, 'Краб шкраб': { min: 10, max: 40, rarity: 'epic' }, 'Осётр Пётр': { min: 50, max: 180, rarity: 'legendary' }, 'Удильщик': { min: 20, max: 80, rarity: 'legendary' }, 'Луна в костюме луны': { min: 20, max: 60, rarity: 'epic' }, 'Клоун в костюме клоуна': { min: 10, max: 40, rarity: 'rare' }, 'Судак дурак': { min: 20, max: 70, rarity: 'rare' }, 'Писклявый пескарь': { min: 5, max: 20, rarity: 'common' },
+    'Лещдинка': { rarity: 'common' }, 'Килька в томате': { rarity: 'common' }, 'Рыбёшка-картошка': { rarity: 'common' }, 'Селедка под шубой': { rarity: 'common' }, 'Уклейка-оливьейка': { rarity: 'common' }, 'Заливная рыба': { rarity: 'common' },
+    'Ершарик (оранжевый)': { rarity: 'common' }, 'Морской огурчик': { rarity: 'rare' }, 'Карасик-колбасик': { rarity: 'rare' }, 'Назойливая мандаринка': { rarity: 'rare' }, 'Бутерброд с сёмгой': { rarity: 'rare' }, 'Водочка-селёдочка': { rarity: 'rare' }, 'Тунец-грибунец': { rarity: 'rare' }, 'Ершарик (бирюзовый)': { rarity: 'rare' }, 'Ершарик (синий)': { rarity: 'rare' },
+    'Ель-макрель': { rarity: 'epic' }, 'Медузец': { rarity: 'epic' }, 'Морская звезда': { rarity: 'epic' }, 'Посленовогодний хариус': { rarity: 'epic' }, 'Рыбуля-сосуля': { rarity: 'epic' }, 'Ершарик (розовый)': { rarity: 'epic' },
+    'Ершарик (фиолетовый)': { rarity: 'legendary' }, 'Краб с палочками': { rarity: 'legendary' }, 'Рыба пила': { rarity: 'legendary' }, 'Ершарик': { rarity: 'common' },
     'Босс Лосось': { min: 2000, max: 2000, rarity: 'boss' }
 };
 const RARITY_INFO = { common: { label: 'Обычная', icon: '⚪' }, rare: { label: 'Редкая', icon: '🔷' }, epic: { label: 'Эпическая', icon: '💜' }, legendary: { label: 'Легендарная', icon: '⭐' }, boss: { label: 'БОСС', icon: '💀' } };
@@ -359,7 +436,7 @@ function getFishInfo(fishName) {
         if (normalizeKey(key) === normalizeKey(info.baseName)) { data = FISH_DATA[key]; break; }
     }
     if (!data) data = FISH_DATA['Плотва'];
-    return { isUndead: info.isUndead, baseName: info.baseName, min: data.min, max: data.max, rarity: (data.rarity || 'common').toLowerCase() };
+    return { isUndead: info.isUndead, baseName: info.baseName, min: data.min ?? null, max: data.max ?? null, rarity: (data.rarity || 'common').toLowerCase() };
 }
 function getLifetimeCountForPlayer(playerName, fishName) {
     if (!window._lifetimeCatches) return 0;
@@ -395,6 +472,23 @@ if (!playerName) {
     localStorage.setItem('last_player', playerName); 
 }
 
+function resolveSiteHomeUrl() {
+    const pathParts = window.location.pathname.split('/').filter(Boolean);
+    if (pathParts.length) {
+        const last = pathParts[pathParts.length - 1];
+        if (/\.[a-z0-9]+$/i.test(last) || !last.includes('.')) pathParts.pop();
+    }
+    return '/' + (pathParts.length ? pathParts.join('/') + '/' : '') + 'index.html';
+}
+const siteHomeUrl = resolveSiteHomeUrl();
+document.querySelectorAll('.home-nav, .header > a.home-nav').forEach(link => {
+    link.href = siteHomeUrl;
+    link.addEventListener('click', event => {
+        event.preventDefault();
+        window.location.assign(siteHomeUrl);
+    });
+});
+
 const playerCard = document.getElementById('playerCard');
 
 loadAndRender(false);
@@ -417,6 +511,7 @@ function loadAndRender(silent) {
             if (data._lifetimeCatches) window._lifetimeCatches = data._lifetimeCatches;
             if (data._halloweenCollection) window._halloweenCollection = data._halloweenCollection;
             if (data._playerCollection) window._playerCollection = data._playerCollection;
+            if (data._newYearCollection) window._newYearCollection = data._newYearCollection;
 
             let playerKey = null;
             for (const key in data) {
@@ -454,6 +549,7 @@ function loadAndRender(silent) {
                 if (data._lifetimeCatches) window._lifetimeCatches = data._lifetimeCatches;
                 if (data._halloweenCollection) window._halloweenCollection = data._halloweenCollection;
                 if (data._playerCollection) window._playerCollection = data._playerCollection;
+                if (data._newYearCollection) window._newYearCollection = data._newYearCollection;
                 let playerKey = null;
                 for (const key in data) { if (key.startsWith('_')) continue; if (normalizeKey(key) === normalizeKey(playerName)) { playerKey = key; break; } }
                 if (playerKey) {
@@ -466,7 +562,7 @@ function loadAndRender(silent) {
 }
 
 function updateInventoryCounts(inventory) {
-    let totalRegular = 0, totalUndead = 0, totalHalloween = 0;
+    let totalRegular = 0, totalUndead = 0, totalHalloween = 0, totalNewYear = 0;
     const regularSet = new Set(), undeadSet = new Set(), halloweenSet = new Set();
     for (const [fish, count] of Object.entries(inventory)) {
         if (count <= 0) continue;
@@ -474,54 +570,82 @@ function updateInventoryCounts(inventory) {
         const baseFish = isUndead ? fish.substring(7).trim() : fish;
         const baseNorm = normalizeKey(baseFish);
         if (isUndead) { totalUndead += count; undeadSet.add(baseNorm); }
+        else if (isNewYearFish(fish)) { totalNewYear += count; }
         else if (HALLOWEEN_FISH.some(hf => normalizeKey(hf) === normalizeKey(fish))) { totalHalloween += count; halloweenSet.add(normalizeKey(fish)); }
         else if (BOSS_FISH.some(bf => normalizeKey(bf) === normalizeKey(fish))) { /* босс */ }
         else { totalRegular += count; regularSet.add(baseNorm); }
     }
-    const caughtHalloweenList = window._halloweenCollection ? window._halloweenCollection[playerName.toLowerCase()] || [] : [];
+    const caughtHalloweenList = window._halloweenCollection ? (findNormalized(window._halloweenCollection, playerName)?.value || []) : [];
     const halloweenColSet = new Set(caughtHalloweenList.map(normalizeKey));
-    let regCaught = 0, undCaught = 0, halCaught = 0;
+    const newYearColSet = getNewYearCollectionSet(playerName);
+    let regCaught = 0, undCaught = 0, halCaught = 0, nyCaught = 0;
     ALL_FISH.forEach(fish => { if (regularSet.has(normalizeKey(fish))) regCaught++; if (undeadSet.has(normalizeKey(fish))) undCaught++; });
     HALLOWEEN_FISH.forEach(fish => { if (halloweenColSet.has(normalizeKey(fish)) || halloweenSet.has(normalizeKey(fish))) halCaught++; });
+    NEW_YEAR_CATALOG.forEach(fish => { if (hasNewYearCollectionFish(newYearColSet, fish)) nyCaught++; });
 
-    document.getElementById('total-caught').textContent = totalRegular + totalUndead + totalHalloween;
+    const allInInventory = totalRegular + totalUndead + totalHalloween + totalNewYear;
+    const totalEl = document.getElementById('total-caught');
+    if (totalEl) totalEl.textContent = allInInventory;
+    const inventoryTotalEl = document.getElementById('inventory-total');
+    if (inventoryTotalEl) inventoryTotalEl.textContent = allInInventory;
     document.getElementById('total-regular').textContent = totalRegular;
     document.getElementById('total-undead').textContent = totalUndead;
     document.getElementById('total-halloween').textContent = totalHalloween;
+    document.getElementById('total-newyear').textContent = totalNewYear;
     const pFills = document.querySelectorAll('.progress-fill');
-    if (pFills.length >= 3) { pFills[0].style.width = Math.round(regCaught/30*100) + '%'; pFills[1].style.width = Math.round(undCaught/30*100) + '%'; pFills[2].style.width = Math.round(halCaught/10*100) + '%'; }
+    if (pFills.length >= 4) {
+        pFills[0].style.width = Math.round(regCaught/30*100) + '%';
+        pFills[1].style.width = Math.round(undCaught/30*100) + '%';
+        pFills[2].style.width = Math.round(halCaught/10*100) + '%';
+        pFills[3].style.width = Math.round(nyCaught/20*100) + '%';
+    }
     const pHdrs = document.querySelectorAll('.progress-header .count');
-    if (pHdrs.length >= 3) { pHdrs[0].textContent = `${regCaught} / 30`; pHdrs[1].textContent = `${undCaught} / 30`; pHdrs[2].textContent = `${halCaught} / 10`; }
+    if (pHdrs.length >= 4) {
+        pHdrs[0].textContent = `${regCaught} / 30`; pHdrs[1].textContent = `${undCaught} / 30`;
+        pHdrs[2].textContent = `${halCaught} / 10`; pHdrs[3].textContent = `${nyCaught} / 20`;
+    }
 
     document.querySelectorAll('.fish-item').forEach(item => {
         const fishName = item.getAttribute('data-fish');
         const countEl = item.querySelector('.fish-count');
+        if (item.hasAttribute('data-newyear-ruffarik')) {
+            const newCount = getRuffeInventoryCount(inventory);
+            if (countEl) countEl.textContent = `×${newCount}`;
+            item.classList.toggle('not-caught', !hasNewYearCollectionFish(newYearColSet, 'Ершарик'));
+            item.classList.toggle('newyear-ruffarik', hasNewYearCollectionFish(newYearColSet, 'Ершарик'));
+            return;
+        }
         if (!fishName || !countEl) return;
         const entry = findNormalized(inventory, fishName);
         const newCount = entry ? entry.value : 0;
         const oldText = countEl.textContent.replace('×', '');
-        if (oldText !== String(newCount)) {
-            countEl.textContent = `×${newCount}`;
-            if (oldText === '0' && newCount > 0) {
-                const info = getFishInfo(fishName);
-                const isUndead = normalizeKey(fishName).startsWith('нежить ');
-                const isHalloween = HALLOWEEN_FISH.some(hf => normalizeKey(hf) === normalizeKey(fishName));
-                const isBoss = BOSS_FISH.some(bf => normalizeKey(bf) === normalizeKey(fishName));
-                let newClass = 'fish-item ';
-                if (isUndead) newClass += 'undead rarity-' + info.rarity;
-                else if (isHalloween) newClass += 'halloween rarity-' + info.rarity;
-                else if (isBoss) newClass += 'boss';
-                else newClass += 'rarity-' + info.rarity;
-                item.className = newClass;
-                const img = item.querySelector('.fish-icon');
-                if (img) img.style.opacity = '1';
-            }
+        countEl.textContent = `×${newCount}`;
+        const isNewYear = isNewYearFish(fishName);
+        if (isNewYear) {
+            const collected = hasNewYearCollectionFish(newYearColSet, fishName);
+            item.classList.add('newyear');
+            item.classList.toggle('not-caught', !collected);
+            item.classList.remove('rarity-common', 'rarity-rare', 'rarity-epic', 'rarity-legendary');
+            if (collected) item.classList.add('rarity-' + getFishInfo(fishName).rarity);
+        } else if (oldText === '0' && newCount > 0) {
+            const info = getFishInfo(fishName);
+            const isUndead = normalizeKey(fishName).startsWith('нежить ');
+            const isHalloween = HALLOWEEN_FISH.some(hf => normalizeKey(hf) === normalizeKey(fishName));
+            const isBoss = BOSS_FISH.some(bf => normalizeKey(bf) === normalizeKey(fishName));
+            let newClass = 'fish-item ';
+            if (isUndead) newClass += 'undead rarity-' + info.rarity;
+            else if (isHalloween) newClass += 'halloween rarity-' + info.rarity;
+            else if (isBoss) newClass += 'boss';
+            else newClass += 'rarity-' + info.rarity;
+            item.className = newClass;
+            const img = item.querySelector('.fish-icon');
+            if (img) img.style.opacity = '1';
         }
     });
 }
 
 function renderInventory(playerName, inventory) {
-    let totalRegular = 0, totalUndead = 0, totalHalloween = 0;
+    let totalRegular = 0, totalUndead = 0, totalHalloween = 0, totalNewYear = 0;
     const regularSet = new Set(), undeadSet = new Set(), halloweenSet = new Set();
     
     // 1. Считаем текущий инвентарь (для счетчиков и модалки)
@@ -531,6 +655,7 @@ function renderInventory(playerName, inventory) {
         const baseFish = isUndead ? fish.substring(7).trim() : fish;
         const baseNorm = normalizeKey(baseFish);
         if (isUndead) { totalUndead += count; undeadSet.add(baseNorm); }
+        else if (isNewYearFish(fish)) { totalNewYear += count; }
         else if (HALLOWEEN_FISH.some(hf => normalizeKey(hf) === normalizeKey(fish))) { totalHalloween += count; halloweenSet.add(normalizeKey(fish)); }
         else if (BOSS_FISH.some(bf => normalizeKey(bf) === normalizeKey(fish))) { /* босс */ }
         else { totalRegular += count; regularSet.add(baseNorm); }
@@ -538,16 +663,17 @@ function renderInventory(playerName, inventory) {
 
     // 2. Берем коллекции из _playerCollection и _halloweenCollection
     const playerColList = window._playerCollection ? window._playerCollection[playerName.toLowerCase()] || [] : [];
-    const halloweenColList = window._halloweenCollection ? window._halloweenCollection[playerName.toLowerCase()] || [] : [];
+    const halloweenColList = window._halloweenCollection ? (findNormalized(window._halloweenCollection, playerName)?.value || []) : [];
+    const newYearColSet = getNewYearCollectionSet(playerName);
     
     const playerColSet = new Set(playerColList.map(normalizeKey));
     const halloweenColSet = new Set(halloweenColList.map(normalizeKey));
 
-    const total = totalRegular + totalUndead + totalHalloween;
+    const total = totalRegular + totalUndead + totalHalloween + totalNewYear;
     const firstLetter = playerName.charAt(0).toUpperCase();
 
     // 3. Считаем прогресс на основе объединения коллекций
-    let regCaught = 0, undCaught = 0, halCaught = 0;
+    let regCaught = 0, undCaught = 0, halCaught = 0, nyCaught = 0;
     ALL_FISH.forEach(fish => {
         const fn = normalizeKey(fish);
         if (playerColSet.has(fn)) regCaught++;
@@ -556,6 +682,7 @@ function renderInventory(playerName, inventory) {
     HALLOWEEN_FISH.forEach(fish => {
         if (halloweenColSet.has(normalizeKey(fish))) halCaught++;
     });
+    NEW_YEAR_CATALOG.forEach(fish => { if (hasNewYearCollectionFish(newYearColSet, fish)) nyCaught++; });
 
     let html = `
         <div class="player-header">
@@ -564,7 +691,7 @@ function renderInventory(playerName, inventory) {
                 <h2>@${playerName}</h2>
                 <div class="player-stats">
                     Всего поймано: <span>${getTotalLifetimeCatches(playerName)}</span> 
-                    | Рыб в инвентаре: <span>${total}</span>
+                    | Рыб в инвентаре: <span id="inventory-total">${total}</span>
                 </div>
             </div>
             <a href="https://twitch.tv/${escapeHtml(playerName)}" target="_blank" class="twitch-link">📺 Twitch</a>
@@ -583,16 +710,21 @@ function renderInventory(playerName, inventory) {
                 <div class="progress-header"><span class="label">🎃 Хэллоуин</span><span class="count">${halCaught} / 10</span></div>
                 <div class="progress-bar"><div class="progress-fill" style="width: ${Math.round(halCaught/10*100)}%"></div></div>
             </div>
+            <div class="progress-block newyear">
+                <div class="progress-header"><span class="label">🎄 Новый год</span><span class="count">${nyCaught} / 20</span></div>
+                <div class="progress-bar"><div class="progress-fill" style="width: ${Math.round(nyCaught/20*100)}%"></div></div>
+            </div>
         </div>
 
-        <a href="aquarium.html?type=regular&player=${encodeURIComponent(playerName)}" class="aquarium-single-btn">
-            🐠 Перейти в аквариум
-        </a>
+        <div class="aquarium-actions">
+            <a href="aquarium.html?type=regular&player=${encodeURIComponent(playerName)}" class="aquarium-single-btn">🐠 Открыть аквариум</a>
+        </div>
 
         <div class="stats-grid">
             <div class="stat-box"><div class="stat-icon">🐟</div><div class="stat-value" id="total-regular">${totalRegular}</div><div class="stat-label">Обычные</div></div>
             <div class="stat-box undead"><div class="stat-icon">🧟</div><div class="stat-value" id="total-undead">${totalUndead}</div><div class="stat-label">Нежить</div></div>
             <div class="stat-box" style="--c: #ff8c00;"><div class="stat-icon">🎃</div><div class="stat-value" id="total-halloween" style="color: #ff8c00;">${totalHalloween}</div><div class="stat-label">Хэллоуин</div></div>
+            <div class="stat-box newyear-stat"><div class="stat-icon">🎄</div><div class="stat-value" id="total-newyear" style="color: #79e7c4;">${totalNewYear}</div><div class="stat-label">Новый год</div></div>
         </div>
 
         <div class="filter-bar">
@@ -600,6 +732,7 @@ function renderInventory(playerName, inventory) {
             <button class="filter-btn" data-cat="regular">Обычные (30)</button>
             <button class="filter-btn" data-cat="undead">Нежить (30)</button>
             <button class="filter-btn" data-cat="halloween">Хэллоуин (10)</button>
+            <button class="filter-btn" data-cat="newyear">Новый год (20)</button>
             <input type="text" class="filter-search-input" id="invFilterInput" placeholder="🔍 Найти рыбу по имени...">
         </div>
     `;
@@ -632,6 +765,24 @@ function renderInventory(playerName, inventory) {
     });
     html += `</div></div></div>`;
 
+
+    html += `<div id="cat-newyear"><div class="fish-section newyear-section" style="margin-top: 14px;"><h3>🎄 Новогодние рыбы</h3><div class="fish-grid">`;
+    NEW_YEAR_CATALOG.forEach(fish => {
+        if (fish === 'Ершарик') {
+            const isCaught = hasNewYearCollectionFish(newYearColSet, fish);
+            const count = getRuffeInventoryCount(inventory);
+            const itemClass = isCaught ? 'newyear-ruffarik' : 'not-caught newyear-ruffarik';
+            html += `<div class="fish-item ${itemClass}" data-newyear-ruffarik="true" data-fish="Ершарик" data-name="ершарик"><div class="fish-item-inner"></div><img src="${getFishIcon(RUFFE_VARIANTS[0])}" class="fish-icon" alt="Ершарик"><span class="fish-name">Ершарик</span><span class="fish-count">×${count}</span></div>`;
+            return;
+        }
+        const isCaught = hasNewYearCollectionFish(newYearColSet, fish);
+        const count = findNormalized(inventory, fish)?.value || 0;
+        const rarity = NEW_YEAR_RARITY[normalizeKey(fish)] || 'common';
+        const itemClass = isCaught ? `newyear rarity-${rarity}` : 'not-caught newyear';
+        html += `<div class="fish-item ${itemClass}" data-fish="${fish}" data-name="${escapeHtml(fish).toLowerCase()}"><div class="fish-item-inner"></div><img src="${getFishIcon(fish)}" class="fish-icon" alt="${escapeHtml(fish)}"><span class="fish-name">${escapeHtml(fish)}</span><span class="fish-count">×${count}</span></div>`;
+    });
+    html += `</div></div></div>`;
+
     html += `<div id="cat-boss" style="margin-top: 14px;"><div class="fish-section boss-section"><h3>💀 Боссы</h3><div class="fish-grid">`;
     BOSS_FISH.forEach(fish => {
         const count = findNormalized(inventory, fish)?.value || 0;
@@ -652,6 +803,7 @@ function renderInventory(playerName, inventory) {
     document.querySelectorAll('.fish-item').forEach(item => {
         item.addEventListener('click', function(e) {
             e.stopPropagation();
+            if (this.hasAttribute('data-newyear-ruffarik')) { showFishModal(RUFFE_VARIANTS[0], Number(findNormalized(currentInventory || {}, RUFFE_VARIANTS[0])?.value) || 0); return; }
             showFishModal(this.getAttribute('data-fish'), parseInt(this.querySelector('.fish-count').textContent.replace('×', ''), 10));
         });
     });
@@ -682,18 +834,40 @@ function applyInvFilter() {
     const reg = document.getElementById('cat-regular');
     const und = document.getElementById('cat-undead');
     const hal = document.getElementById('cat-halloween');
+    const ny = document.getElementById('cat-newyear');
     const bos = document.getElementById('cat-boss');
 
-    if (activeCategoryInv === 'all') { reg.style.display = ''; und.style.display = ''; hal.style.display = ''; bos.style.display = ''; }
-    else if (activeCategoryInv === 'regular') { reg.style.display = ''; und.style.display = 'none'; hal.style.display = 'none'; bos.style.display = 'none'; }
-    else if (activeCategoryInv === 'undead') { reg.style.display = 'none'; und.style.display = ''; hal.style.display = 'none'; bos.style.display = 'none'; }
-    else if (activeCategoryInv === 'halloween') { reg.style.display = 'none'; und.style.display = 'none'; hal.style.display = ''; bos.style.display = 'none'; }
+    if (activeCategoryInv === 'all') { reg.style.display = ''; und.style.display = ''; hal.style.display = ''; ny.style.display = ''; bos.style.display = ''; }
+    else if (activeCategoryInv === 'regular') { reg.style.display = ''; und.style.display = 'none'; hal.style.display = 'none'; ny.style.display = 'none'; bos.style.display = 'none'; }
+    else if (activeCategoryInv === 'undead') { reg.style.display = 'none'; und.style.display = ''; hal.style.display = 'none'; ny.style.display = 'none'; bos.style.display = 'none'; }
+    else if (activeCategoryInv === 'halloween') { reg.style.display = 'none'; und.style.display = 'none'; hal.style.display = ''; ny.style.display = 'none'; bos.style.display = 'none'; }
+    else if (activeCategoryInv === 'newyear') { reg.style.display = 'none'; und.style.display = 'none'; hal.style.display = 'none'; ny.style.display = ''; bos.style.display = 'none'; }
 
     document.querySelectorAll('.fish-item').forEach(item => {
         const name = item.getAttribute('data-name') || '';
         item.style.display = (!text || name.includes(text)) ? 'flex' : 'none';
     });
 }
+
+function renderRuffeSideSelector(selectedName) {
+    const selector = document.getElementById('nyRuffeSideSelector');
+    if (!selector) return;
+    const shortLabels = ['Оранж.', 'Бирюз.', 'Синий', 'Розовый', 'Фиолет.'];
+    selector.innerHTML = `<div class="ny-ruffe-side-label">Цвет Ершарика</div>` + RUFFE_VARIANTS.map((name, index) => {
+        const selected = normalizeKey(name) === normalizeKey(selectedName);
+        return `<button type="button" class="ny-ruffe-switch${selected ? ' selected' : ''}" data-ruffarik-variant="${escapeHtml(name)}" aria-label="${escapeHtml(name)}" aria-pressed="${selected ? 'true' : 'false'}" title="${escapeHtml(name)}">
+            <img src="${getFishIcon(name, 2)}" alt=""><span>${shortLabels[index]}</span>
+        </button>`;
+    }).join('');
+}
+
+document.getElementById('nyRuffeSideSelector').addEventListener('click', function(e) {
+    const option = e.target.closest('[data-ruffarik-variant]');
+    if (!option) return;
+    const name = option.getAttribute('data-ruffarik-variant');
+    const count = Number(findNormalized(currentInventory || {}, name)?.value) || 0;
+    showFishModal(name, count);
+});
 
 function showFishModal(fishName, count) {
     currentModalFish = fishName;
@@ -720,6 +894,9 @@ function showFishModal(fishName, count) {
 
     const modal = document.getElementById('fishModalContent');
     modal.className = 'fish-modal ' + (isBoss ? 'boss-modal' : 'rarity-' + info.rarity) + (info.isUndead ? ' undead' : '');
+    const isRuffeVariant = RUFFE_VARIANTS.some(name => normalizeKey(name) === normalizeKey(fishName));
+    document.getElementById('fishModal').classList.toggle('ny-ruffarik-open', isRuffeVariant);
+    if (isRuffeVariant) renderRuffeSideSelector(fishName);
     modal.innerHTML = `
     <div class="modal-corner tl">${cornerSVG}</div><div class="modal-corner tr">${cornerSVG}</div>
     <div class="modal-corner bl">${cornerSVG}</div><div class="modal-corner br">${cornerSVG}</div>
@@ -729,7 +906,7 @@ function showFishModal(fishName, count) {
     <div class="modal-fish-name ${info.isUndead ? 'undead' : ''}">${displayName}</div>
     <div class="modal-rarity rarity-${info.rarity}">${rarity.icon} ${rarity.label.toUpperCase()}</div>
     <div class="modal-info-grid">
-        <div class="modal-info-block"><div class="info-label">Размер</div><div class="info-value">${isBoss ? '2000 см' : info.min + '–' + info.max + ' см'}</div></div>
+        <div class="modal-info-block"><div class="info-label">Размер</div><div class="info-value">${isBoss ? '2000 см' : (info.min != null && info.max != null ? info.min + '–' + info.max + ' см' : 'не задан')}</div></div>
         <div class="modal-info-block"><div class="info-label">Твой рекорд</div>${recordHtml}</div>
     </div>
     <div class="modal-counts ${info.isUndead ? 'undead' : ''}">
@@ -739,7 +916,7 @@ function showFishModal(fishName, count) {
     document.getElementById('fishModal').classList.add('show');
 }
 
-function closeFishModal() { document.getElementById('fishModal').classList.remove('show'); currentModalFish = null; }
+function closeFishModal() { const overlay = document.getElementById('fishModal'); overlay.classList.remove('show', 'ny-ruffarik-open'); currentModalFish = null; }
 
 function refreshOpenModal(fishName, count) {
     const modal = document.getElementById('fishModalContent');
