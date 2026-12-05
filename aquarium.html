@@ -31,6 +31,10 @@ h1 { font-size: 1.6rem; font-weight: 900; background: linear-gradient(135deg, #0
 .aquarium { position: relative; width: 100%; max-width: 1200px; height: 640px; border-radius: 22px; overflow: hidden; border: 3px solid rgba(0, 212, 255, 0.35); box-shadow: 0 0 80px rgba(0, 212, 255, 0.3), 0 0 160px rgba(0, 150, 200, 0.15), inset 0 0 100px rgba(0, 80, 130, 0.4); background: radial-gradient(ellipse at 50% -10%, rgba(120, 220, 255, 0.35) 0%, transparent 55%), radial-gradient(ellipse at 20% 100%, rgba(0, 140, 90, 0.3) 0%, transparent 50%), radial-gradient(ellipse at 80% 100%, rgba(0, 100, 160, 0.3) 0%, transparent 50%), linear-gradient(180deg, #1e5680 0%, #124060 30%, #0a2e4a 60%, #061e33 100%); cursor: default; transition: border-radius 0.3s, max-width 0.3s, height 0.3s; }
 .aquarium.halloween-mode { border-color: rgba(255, 140, 0, 0.4); box-shadow: 0 0 80px rgba(255, 140, 0, 0.3), 0 0 160px rgba(200, 80, 0, 0.15), inset 0 0 100px rgba(80, 40, 0, 0.4); background: radial-gradient(ellipse at 50% -10%, rgba(255, 180, 50, 0.3) 0%, transparent 55%), radial-gradient(ellipse at 20% 100%, rgba(180, 80, 0, 0.3) 0%, transparent 50%), radial-gradient(ellipse at 80% 100%, rgba(100, 40, 0, 0.3) 0%, transparent 50%), linear-gradient(180deg, #6a3a00 0%, #3a2000 30%, #1a0e00 60%, #0a0500 100%); }
 .aquarium.undead-mode { border-color: rgba(150, 200, 100, 0.4); box-shadow: 0 0 80px rgba(150, 200, 100, 0.3), 0 0 160px rgba(80, 120, 60, 0.15), inset 0 0 100px rgba(40, 60, 30, 0.4); background: radial-gradient(ellipse at 50% -10%, rgba(150, 200, 100, 0.3) 0%, transparent 55%), radial-gradient(ellipse at 20% 100%, rgba(80, 120, 60, 0.3) 0%, transparent 50%), radial-gradient(ellipse at 80% 100%, rgba(40, 60, 30, 0.3) 0%, transparent 50%), linear-gradient(180deg, #2a4a20 0%, #1a2a10 30%, #0a1a00 60%, #051000 100%); }
+.aquarium.newyear-mode { border-color: rgba(100, 235, 195, .58); box-shadow: 0 0 75px rgba(70, 220, 180, .25), 0 0 140px rgba(60, 150, 185, .16), inset 0 0 100px rgba(30, 100, 100, .38); background: radial-gradient(ellipse at 50% -10%, rgba(190, 255, 235, .3) 0%, transparent 54%), radial-gradient(ellipse at 18% 100%, rgba(20, 150, 115, .28) 0%, transparent 50%), radial-gradient(ellipse at 85% 100%, rgba(50, 105, 185, .28) 0%, transparent 52%), linear-gradient(180deg, #1d6470 0%, #104b56 30%, #0b3042 65%, #061d31 100%); }
+.aquarium.newyear-mode .caustics { background: radial-gradient(ellipse 200px 60px at 25% 88%, rgba(145, 255, 225, .35) 0%, transparent 70%), radial-gradient(ellipse 260px 50px at 60% 92%, rgba(100, 220, 255, .28) 0%, transparent 70%); }
+.aquarium.newyear-mode .light-ray { background: linear-gradient(180deg, rgba(190, 255, 235, .2) 0%, rgba(100, 220, 200, .08) 40%, transparent 90%); }
+.aquarium.newyear-mode .sand { background: linear-gradient(180deg, rgba(165, 190, 155, .68) 0%, rgba(105, 135, 115, .86) 45%, rgba(45, 70, 65, .98) 100%); }
 
 .aquarium .caustics { position: absolute; inset: 0; pointer-events: none; z-index: 2; opacity: 0.55; mix-blend-mode: screen; background: radial-gradient(ellipse 200px 60px at 25% 88%, rgba(120, 230, 255, 0.4) 0%, transparent 70%), radial-gradient(ellipse 260px 50px at 60% 92%, rgba(100, 220, 255, 0.3) 0%, transparent 70%), radial-gradient(ellipse 180px 40px at 85% 85%, rgba(140, 240, 255, 0.35) 0%, transparent 70%); animation: causticsShift 12s ease-in-out infinite; }
 .aquarium.halloween-mode .caustics { background: radial-gradient(ellipse 200px 60px at 25% 88%, rgba(255,200,100,0.4) 0%, transparent 70%), radial-gradient(ellipse 260px 50px at 60% 92%, rgba(255,140,0,0.3) 0%, transparent 70%); }
@@ -81,6 +85,8 @@ h1 { font-size: 1.6rem; font-weight: 900; background: linear-gradient(135deg, #0
 .type-badge.regular { border-color: rgba(0, 212, 255, 0.35); color: #00d4ff; }
 .type-badge.undead { border-color: rgba(150, 200, 100, 0.5); color: #a8b878; }
 .type-badge.halloween { border-color: rgba(255, 140, 0, 0.5); color: #ff8c00; }
+.type-badge.newyear { border-color: rgba(100, 235, 195, .55); color: #8df0d0; }
+.mode-btn.newyear.active { background: rgba(70, 220, 180, .22); border-color: #79e7c4; box-shadow: 0 0 15px rgba(70, 220, 180, .3); }
 
 .loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 100; font-size: 1.1rem; color: rgba(255,255,255,0.6); background: rgba(10,20,30,0.85); backdrop-filter: blur(10px); }
 
@@ -92,6 +98,9 @@ h1 { font-size: 1.6rem; font-weight: 900; background: linear-gradient(135deg, #0
     .aquarium-ui { top: 8px; left: 8px; right: 8px; gap: 4px; }
     .back-btn, .mode-btn, .type-badge, .fullscreen-btn { font-size: 0.65rem; padding: 4px 8px; }
 }
+
+@media (max-width: 900px) { .ui-left { max-width: calc(100% - 48px); } }
+
 </style>
 </head>
 <body>
@@ -130,6 +139,7 @@ h1 { font-size: 1.6rem; font-weight: 900; background: linear-gradient(135deg, #0
             <a class="mode-btn" id="modeBtnRegular" href="#">🐟 Обычные</a>
             <a class="mode-btn" id="modeBtnUndead" href="#">🧟 Нежить</a>
             <a class="mode-btn" id="modeBtnHalloween" href="#">🎃 Хэллоуин</a>
+            <a class="mode-btn newyear" id="modeBtnNewYear" href="#">🎄 Новый год</a>
         </div>
         <div class="ui-right">
             <button class="fullscreen-btn" id="fullscreenBtn" title="На весь экран" style="display:none;">⛶</button>
@@ -221,11 +231,13 @@ const playerParam = playerName ? `&player=${encodeURIComponent(playerName)}` : '
 const modeReg = document.getElementById('modeBtnRegular');
 const modeUnd = document.getElementById('modeBtnUndead');
 const modeHal = document.getElementById('modeBtnHalloween');
+const modeNewYear = document.getElementById('modeBtnNewYear');
 const backToInv = document.getElementById('backToInvBtn');
 
 if (modeReg) modeReg.href = `aquarium.html?type=regular${playerParam}`;
 if (modeUnd) modeUnd.href = `aquarium.html?type=undead${playerParam}`;
 if (modeHal) modeHal.href = `aquarium.html?type=halloween${playerParam}`;
+if (modeNewYear) modeNewYear.href = `aquarium.html?type=newyear${playerParam}`;
 if (backToInv && playerName) backToInv.href = `inventory.html?player=${encodeURIComponent(playerName)}`;
 
 if (AQUARIUM_TYPE === 'halloween') {
@@ -236,6 +248,10 @@ if (AQUARIUM_TYPE === 'halloween') {
     aquarium.classList.add('undead-mode');
     document.getElementById('pageTitle').textContent = '🧟 Аквариум нежити';
     if (modeUnd) modeUnd.classList.add('active');
+} else if (AQUARIUM_TYPE === 'newyear') {
+    aquarium.classList.add('newyear-mode');
+    document.getElementById('pageTitle').textContent = '🎄 Новогодний аквариум';
+    if (modeNewYear) modeNewYear.classList.add('active');
 } else {
     document.getElementById('pageTitle').textContent = '🐟 Аквариум обычных рыб';
     if (modeReg) modeReg.classList.add('active');
@@ -1525,6 +1541,11 @@ document.querySelectorAll('.bubble-column').forEach((col, i) => {
 // ЗАГРУЗКА ДАННЫХ ИЗ data.json
 // ============================================================
 function normalizeKey(s) { return s === null || s === undefined ? '' : String(s).toLowerCase().replace(/ё/g, 'е').trim(); }
+const NEW_YEAR_FISH = [
+    "Лещдинка", "Килька в томате", "Рыбёшка-картошка", "Селедка под шубой", "Уклейка-оливьейка", "Заливная рыба",
+    "Ершарик (оранжевый)", "Морской огурчик", "Карасик-колбасик", "Назойливая мандаринка", "Бутерброд с сёмгой", "Водочка-селёдочка", "Тунец-грибунец", "Ершарик (бирюзовый)", "Ершарик (синий)",
+    "Ель-макрель", "Медузец", "Морская звезда", "Посленовогодний хариус", "Рыбуля-сосуля", "Ершарик (розовый)", "Ершарик (фиолетовый)", "Краб с палочками", "Рыба пила"
+];
 
 async function loadAquariumData() {
     if (!playerName) {
@@ -1564,9 +1585,10 @@ async function loadAquariumData() {
 
             const isUndead = normalizeKey(fishName).startsWith('нежить ');
             const isHalloween = HALLOWEEN_NAMES.some(h => normalizeKey(h) === normalizeKey(fishName));
+            const isNewYear = NEW_YEAR_FISH.some(h => normalizeKey(h) === normalizeKey(fishName));
 
             if (AQUARIUM_TYPE === 'regular') {
-                if (!isUndead && !isHalloween) {
+                if (!isUndead && !isHalloween && !isNewYear) {
                     for (let i = 0; i < count; i++) { addFish(fishName); addedCount++; }
                 }
             } else if (AQUARIUM_TYPE === 'undead') {
@@ -1575,6 +1597,10 @@ async function loadAquariumData() {
                 }
             } else if (AQUARIUM_TYPE === 'halloween') {
                 if (isHalloween) {
+                    for (let i = 0; i < count; i++) { addFish(fishName); addedCount++; }
+                }
+            } else if (AQUARIUM_TYPE === 'newyear') {
+                if (isNewYear) {
                     for (let i = 0; i < count; i++) { addFish(fishName); addedCount++; }
                 }
             }
