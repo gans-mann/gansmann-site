@@ -627,7 +627,7 @@ function updateInventoryCounts(inventory) {
             const collected = hasNewYearCollectionFish(newYearColSet, 'Ершарик');
             if (countEl) countEl.textContent = `×${count}`;
             item.classList.toggle('not-caught', !collected);
-            item.classList.toggle('newyear-ruffarik', collected);
+            item.classList.add('newyear-ruffarik');
             return;
         }
         if (!fishName) return;
@@ -656,14 +656,15 @@ function updateInventoryCounts(inventory) {
         const collected = isHalloween
             ? halloweenColSet.has(key)
             : playerColSet.has(key);
-        if (!collected) {
+        if (isBoss) {
+            item.classList.add('boss');
+            item.classList.toggle('not-caught', !collected);
+        } else if (!collected) {
             item.classList.add('not-caught');
         } else if (isUndead) {
             item.classList.add('undead', 'rarity-' + getFishInfo(fishName).rarity);
         } else if (isHalloween) {
             item.classList.add('halloween', 'rarity-' + getFishInfo(fishName).rarity);
-        } else if (isBoss) {
-            item.classList.add('boss');
         } else {
             item.classList.add('rarity-' + getFishInfo(fishName).rarity);
         }
