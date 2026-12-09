@@ -145,7 +145,7 @@ h1 { font-size: 1.6rem; font-weight: 900; background: linear-gradient(135deg, #0
 <body>
 
 <h1 id="pageTitle">Аквариум</h1>
-<p class="subtitle"><a href="index.html" class="home-nav">← на главную</a></p>
+<p class="subtitle"><a href="inventory.html" class="inventory-nav">← в инвентарь</a></p>
 
 <div class="aquarium" id="aquarium">
     <div class="caustics"></div>
@@ -183,7 +183,7 @@ h1 { font-size: 1.6rem; font-weight: 900; background: linear-gradient(135deg, #0
 
     <div class="aquarium-ui">
         <div class="ui-left">
-            <a class="back-btn" id="backToInvBtn" href="javascript:history.back()">← Назад</a>
+            <a class="back-btn" id="backToInvBtn" href="inventory.html">← Назад</a>
             <a class="mode-btn" id="modeBtnRegular" href="#">🐟 Обычные</a>
             <a class="mode-btn" id="modeBtnUndead" href="#">🧟 Нежить</a>
             <a class="mode-btn" id="modeBtnHalloween" href="#">🎃 Хэллоуин</a>
@@ -261,26 +261,13 @@ const BOSS_CHASE_TIMEOUT = 5000;
 // ============================================================
 // URL ПАРАМЕТРЫ
 // ============================================================
-function resolveSiteHomeUrl() {
-    const pathParts = window.location.pathname.split('/').filter(Boolean);
-    if (pathParts.length) {
-        const last = pathParts[pathParts.length - 1];
-        if (/\.[a-z0-9]+$/i.test(last) || !last.includes('.')) pathParts.pop();
-    }
-    return '/' + (pathParts.length ? pathParts.join('/') + '/' : '') + 'index.html';
-}
-const siteHomeUrl = resolveSiteHomeUrl();
-document.querySelectorAll('.home-nav').forEach(link => {
-    link.href = siteHomeUrl;
-    link.addEventListener('click', event => {
-        event.preventDefault();
-        window.location.assign(siteHomeUrl);
-    });
-});
-
 const urlParams = new URLSearchParams(window.location.search);
 const AQUARIUM_TYPE = urlParams.get('type') || 'regular';
 const playerName = urlParams.get('player');
+const inventoryHref = 'inventory.html' + (playerName ? '?player=' + encodeURIComponent(playerName) : '');
+document.querySelectorAll('.inventory-nav, #backToInvBtn').forEach(link => {
+    link.href = inventoryHref;
+});
 
 // ============================================================
 // АКВАРИУМ
@@ -297,13 +284,11 @@ const modeReg = document.getElementById('modeBtnRegular');
 const modeUnd = document.getElementById('modeBtnUndead');
 const modeHal = document.getElementById('modeBtnHalloween');
 const modeNewYear = document.getElementById('modeBtnNewYear');
-const backToInv = document.getElementById('backToInvBtn');
 
 if (modeReg) modeReg.href = `aquarium.html?type=regular${playerParam}`;
 if (modeUnd) modeUnd.href = `aquarium.html?type=undead${playerParam}`;
 if (modeHal) modeHal.href = `aquarium.html?type=halloween${playerParam}`;
 if (modeNewYear) modeNewYear.href = `aquarium.html?type=newyear${playerParam}`;
-if (backToInv && playerName) backToInv.href = `inventory.html?player=${encodeURIComponent(playerName)}`;
 
 if (AQUARIUM_TYPE === 'halloween') {
     aquarium.classList.add('halloween-mode');
