@@ -33,7 +33,7 @@ body {
     padding: 12px 14px 40px; display: flex; justify-content: center;
     overflow-x: hidden; -webkit-font-smoothing: antialiased;
 }
-.container { width: 100%; max-width: 1120px; position: relative; z-index: 1; }
+.container { width: 100%; max-width: 1600px; position: relative; z-index: 1; }
 
 .stream-btn-top { display: flex; justify-content: center; margin-bottom: 20px; }
 .twitch-btn {
@@ -169,7 +169,7 @@ body {
 .boss-card:hover::after, .record-card:hover::after { opacity: 1; transform: translateX(-50%) translateY(0); }
 .boss-card:hover::before, .record-card:hover::before { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-.records-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin-bottom: 26px; padding: 8px 6px 12px; margin-top: -8px; }
+.records-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 10px; margin-bottom: 26px; padding: 8px 6px 12px; margin-top: -8px; }
 .record-card { background: var(--bg-card); border: 1.5px solid var(--border-card); border-radius: 14px; padding: 10px 14px; display: flex; align-items: center; gap: 10px; cursor: default; position: relative; transition: transform 0.25s, border-color 0.25s; text-decoration: none; color: inherit; transform: translateZ(0); contain: layout style; }
 .record-card:hover { transform: translateY(-3px); }
 .record-card > * { position: relative; z-index: 2; }
@@ -177,8 +177,8 @@ body {
 .record-icon { width: 38px; height: 38px; image-rendering: pixelated; image-rendering: crisp-edges; object-fit: contain; flex-shrink: 0; transition: transform 0.25s, filter 0.25s; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45)); }
 .record-card:hover .record-icon { transform: scale(1.15); filter: drop-shadow(0 3px 8px rgba(0, 212, 255, 0.4)); }
 .record-info { flex: 1; min-width: 0; }
-.record-fish-name { font-size: 0.86rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 4px; }
-.record-fish-name .trophy-badge { font-size: 0.85rem; display: inline-block; filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.8)); animation: trophyShine 2.5s ease-in-out infinite; transform-origin: center; }
+.record-fish-name { font-size: 0.86rem; font-weight: 700; white-space: nowrap; overflow: visible; text-overflow: clip; display: flex; align-items: center; gap: 4px; min-width: 0; }
+.record-fish-name > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }\n.record-fish-name .trophy-badge { font-size: 0.85rem; display: inline-block; flex: 0 0 auto; white-space: nowrap; filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.8)); animation: trophyShine 2.5s ease-in-out infinite; transform-origin: center; }
 @keyframes trophyShine { 0%, 100% { transform: scale(1) rotate(0deg); } 50% { transform: scale(1.18) rotate(6deg); } }
 .record-holder-text { font-size: 0.7rem; color: var(--text-muted); font-weight: 600; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .record-size-wrap { display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0; }
