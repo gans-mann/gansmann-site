@@ -356,9 +356,9 @@ body {
 
     <div class="ny-variants-overlay" id="newYearVariantsModal" aria-hidden="true"></div>
 
-    <footer class="footer">
-        <p>Сайт сделан для стрима <a href="https://twitch.tv/gans_mann" target="_blank">gans_mann</a> • Обновление данных в реальном времени</p>
-    </footer>
+    <div class="last-update" id="lastUpdate" style="display: none; text-align:center; margin-top:20px; color: var(--text-muted); font-size: 0.8rem;">
+        🕒 Обновлено: <span class="update-time" id="updateTime"></span>
+    </div>
 </div>
 
 <script src="./fish-icons.js?v=ny20261205"></script>
@@ -408,6 +408,11 @@ function applyData(data, silent) {
     const stamp = data._lastUpdate || '';
     if (silent && lastDataTimestamp === stamp) return;
     lastDataTimestamp = stamp;
+
+    const updateTime = document.getElementById('updateTime');
+    const lastUpdate = document.getElementById('lastUpdate');
+    if (updateTime) updateTime.textContent = stamp;
+    if (lastUpdate) lastUpdate.style.display = stamp ? 'block' : 'none';
 
     loadingBox.style.display = 'none';
     contentSection.style.display = 'block';
